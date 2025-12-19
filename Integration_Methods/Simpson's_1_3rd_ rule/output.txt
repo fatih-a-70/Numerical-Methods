@@ -1,0 +1,25 @@
+Testcase: 1
+Enter the degree: Enter equation coefficients:
+Enter upper limit: Enter lower limit: Enter the interval: Enter the value of p: Polynomial: 1X^2-3X^1+2=0
+Integral of f(x) from 0 to 2 is: 0.666667
+
+Testcase: 2
+Enter the degree: Enter equation coefficients:
+Enter upper limit: Enter lower limit: Enter the interval: Enter the value of p: Polynomial: 2X^3-1X^1+1=0
+Integral of f(x) from 1 to 5 is: 304
+
+Testcase: 3
+Enter the degree: Enter equation coefficients:
+Enter upper limit: Enter lower limit: Enter the interval: Enter the value of p: Polynomial: 4X^1-2=0
+Integral of f(x) from 0 to 6 is: 60
+
+Testcase: 4
+Enter the degree: Enter equation coefficients:
+Enter upper limit: Enter lower limit: Enter the interval: Enter the value of p: Polynomial: +5=0
+Integral of f(x) from 1 to 0 is: -5
+
+Testcase: 5
+Enter the degree: Enter equation coefficients:
+Enter upper limit: Enter lower limit: Enter the interval: Enter the value of p: Polynomial: 1X^2-1=0
+Integral of f(x) from -1 to 3 is: 5.33333
+
