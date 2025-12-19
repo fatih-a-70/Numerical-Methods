@@ -1,0 +1,33 @@
+Test case : 1
+divided difference table is :
+1.000       2.000       4.000       5.000       7.000
+0.667       1.333       0.500       1.333
+0.222      -0.238       0.238
+-0.092       0.095
+0.029
+
+value of y at x= 3.300 is :3.161
+error is :0.100%
+
+Test case : 2
+divided difference table is :
+0.000       2.000      10.000      20.000
+2.000       4.000       6.667
+0.667       0.762
+0.021
+
+value of y at x= 2.700 is :8.431
+error is :-0.029%
+
+Test case : 3
+divided difference table is :
+1.000       2.000       5.000       6.000      10.000      20.000
+2.000       2.500       0.769       3.333       5.556
+0.294      -0.692       1.026       0.741
+-0.329       0.464      -0.066
+0.189      -0.096
+-0.048
+
+value of y at x= 3.500 is :6.973
+error is :0.315%
+
