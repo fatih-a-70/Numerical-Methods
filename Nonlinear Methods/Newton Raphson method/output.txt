@@ -1,0 +1,48 @@
+Test case : 1
+equation is: 1X^4-5X^2+4=0
+search interval is [-2.51228,-1.86228]
+the root 1 is: -2
+iteration is:5
+
+search interval is [-1.21228,-0.562278]
+the root 2 is: -1
+iteration is:4
+
+search interval is [0.737722,1.38772]
+the root 3 is: 1
+iteration is:4
+
+search interval is [1.38772,2.03772]
+the root 4 is: 2
+iteration is:3
+
+
+
+Test case : 2
+equation is: 1X^3-6X^2+11X^1-6=0
+search interval is [0.808343,1.45834]
+the root 1 is: 3
+iteration is:8
+
+search interval is [1.45834,2.10834]
+the root 2 is: 2
+iteration is:3
+
+search interval is [2.75834,3.40834]
+the root 3 is: 3
+iteration is:5
+
+
+
+Test case : 3
+equation is: 1X^2+5X^1+6=0
+search interval is [-3.60555,-2.95555]
+the root 1 is: -3
+iteration is:3
+
+search interval is [-2.30555,-1.65555]
+the root 2 is: -2
+iteration is:5
+
+
+
