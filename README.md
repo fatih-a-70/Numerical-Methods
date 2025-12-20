@@ -2,37 +2,432 @@
 
 ## Table of Contents
 
- 
-- [Integration Method](#integration-method)
-  - [Simpson's One-Third Rule](#simpsons-one-third-rule)
-    - [Theory](#simpsons-one-third-rule-theory)
-    - [Code](#simpsons-one-third-rule-code)
-    - [Input](#simpsons-one-third-rule-input)
-    - [Output](#simpsons-one-third-rule-output)
-  - [Simpson's Three-Eighths Rule](#simpsons-three-eighth-rule)
-    - [Theory](#simpsons-three-eighth-rule-theory)
-    - [Code](#simpsons-three-eighth-rule-code)
-    - [Input](#simpsons-three-eighth-rule-input)
-    - [Output](#simpsons-three-eighth-rule-output)
-  
+* [Solution of Linear Equations](#solution-of-linear-equations)
+
+  * [Gauss Elimination Method](#gauss-elimination-method)
+  * [Gauss Jordan Elimination Method](#gauss-jordan-elimination-method)
+  * [LU Decomposition Method](#lu-decomposition-method)
+  * [Matrix Inversion](#matrix-inversion)
+
+* [Solution of Non-Linear Equations](#solution-of-non-linear-equations)
+
+  * [Bisection Method](#bisection-method)
+  * [False Position Method](#false-position-method)
+  * [Secant Method](#secant-method)
+  * [Newton Raphson Method](#newton-raphson-method)
+
+* [Solution of Interpolation](#solution-of-interpolation)
+
+  * [Newton's Forward Interpolation Method](#newtons-forward-interpolation-method)
+  * [Newton's Backward Interpolation Method](#newtons-backward-interpolation-method)
+  * [Divided Difference Method](#divided-difference-method)
+
+* [Solution of Ordinary Differential Equations (ODE)](#solution-of-ordinary-differential-equations-ode)
+
+  * [Runge Kutta Method](#runge-kutta-method)
+
+* [Solution of Numerical Differentiation](#solution-of-numerical-differentiation)
+
+  * [Numerical Differentiation by Forward Interpolation Method](#numerical-differentiation-by-forward-interpolation-method)
+  * [Numerical Differentiation by Backward Interpolation Method](#numerical-differentiation-by-backward-interpolation-method)
+
+* [Solution of Numerical Integrations](#solution-of-numerical-integrations)
+
+  * [Simpson's One-Third Rule](#simpsons-one-third-rule)
+  * [Simpson's Three-Eighths Rule](#simpsons-three-eighths-rule)
+
+* [Solution of Curve Fitting Model](#solution-of-curve-fitting-model)
+
+  * [Least Square Regression Method for Linear Equations](#least-square-regression-method-for-linear-equations)
+  * [Least Square Regression Method for Transcendental Equations](#least-square-regression-method-for-transcendental-equations)
+  * [Least Square Regression Method for Polynomial Equations](#least-square-regression-method-for-polynomial-equations)
 
 ---
 
-## Non Linear Methods
+## Solution of Linear Equations
 
+### Gauss Elimination Method
 
+#### Theory
 
-## Integration Method
+*Add theory here*
 
+#### Code
 
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Gauss Jordan Elimination Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### LU Decomposition Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Matrix Inversion
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+## Solution of Non-Linear Equations
+
+### Bisection Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### False Position Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Secant Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Newton Raphson Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+## Solution of Interpolation
+
+### Newton's Forward Interpolation Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Newton's Backward Interpolation Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Divided Difference Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+## Solution of Numerical Differentiation
+
+### Numerical Differentiation by Forward Interpolation Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Numerical Differentiation by Backward Interpolation Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+## Solution of Ordinary Differential Equations (ODE)
+
+### Runge Kutta Method
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+## Solution of Numerical Integrations
 
 ### Simpson's One-Third Rule
 
- 
-### Simpson's One-Third Rule Theory
+#### Theory
 
+*Add theory here*
 
-### Simpson's One-Third Rule Code
+#### Code
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -152,7 +547,8 @@ int main()
 }
 ```
 
-### Simpson's One-Third Rule Input
+#### Input
+
 ```
 
 5
@@ -194,7 +590,8 @@ int main()
 
 ```
 
-### Simpson's One-Third Rule Output
+#### Output
+
 ```
 Testcase: 1
 Enter the degree: Enter equation coefficients:
@@ -224,12 +621,14 @@ Integral of f(x) from -1 to 3 is: 5.33333
 
 ---
 
-### Simpson's Three-Eighth Rule 
+### Simpson's Three-Eighths Rule
 
-### Simpson's Three-Eighth Rule Theory
- 
+#### Theory
 
-### Simpson's Three-Eighth Rule Code
+*Add theory here*
+
+#### Code
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -306,7 +705,8 @@ int main()
 
 ```
 
-### Simpson's Three-Eighth Rule Input
+#### Input
+
 ```
 
 5
@@ -333,7 +733,8 @@ int main()
 
 ```
 
-### Simpson's Three-Eighth Rule Output
+#### Output
+
 ```
 Testcase: 1
 Enter upper limit: Enter lower limit: Enter the interval: f(x) = 1 / (1 + x^2)
@@ -359,3 +760,81 @@ Integral of f(x) from 0 to 5 is: 1.37267
 ```
 
 ---
+
+## Solution of Curve Fitting Model
+
+### Least Square Regression Method for Linear Equations
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Least Square Regression Method for Transcendental Equations
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
+
+---
+
+### Least Square Regression Method for Polynomial Equations
+
+#### Theory
+
+*Add theory here*
+
+#### Code
+
+```cpp
+// add your code here
+```
+
+#### Input
+
+```
+add input here
+```
+
+#### Output
+
+```
+add output here
+```
