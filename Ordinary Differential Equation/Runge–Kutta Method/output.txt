@@ -1,0 +1,5 @@
+Initial x0: 0.00000
+Initial y0: 1.00000
+Final x: 2.00000
+Step h: 0.10000
+The value of y at x is: 1.10364
