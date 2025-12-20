@@ -1536,25 +1536,172 @@ Second derivative: f''(x₀) ≈ Δ²f₀/h² - Δ³f₀/h² + 11Δ⁴f₀/(12h�
 - Accuracy decreases for points far from x₀.
 - Higher-order differences may introduce rounding errors.
 
+
 ---
 
 
 #### Numerical Differentiation by Forward Interpolation Method Code
 
 ```cpp
-// add your code here
+
+
+#include <bits/stdc++.h>
+using namespace std;
+
+double f(double x)
+{
+    return pow(x, 5) + 4 * pow(x, 4) + 1;
+}
+
+double f_prime(double x)
+{
+    return 5 * pow(x, 4) + 16 * pow(x, 3);
+}
+
+double f_double_prime(double x)
+{
+    return 20 * pow(x, 3) + 48 * pow(x, 2);
+}
+
+int main()
+{
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+    int test;
+    cin >> test;
+
+    for (int t = 1; t <= test; t++)
+    {
+        cout << "Testcase: " << t << endl;
+
+        int n;
+        double a, b, X;
+
+        cin >> n;
+        cin >> a >> b;
+        cin >> X;
+
+        double h = (b - a) / (n - 1);
+
+        vector<double> x(n), y(n);
+        for (int i = 0; i < n; i++)
+        {
+            x[i] = a + i * h;
+            y[i] = f(x[i]);
+        }
+
+        vector<vector<double>> diff(n);
+        diff[0] = y;
+
+        for (int i = 1; i < n; i++)
+        {
+            diff[i].resize(n - i);
+            for (int j = 0; j < n - i; j++)
+                diff[i][j] = diff[i - 1][j + 1] - diff[i - 1][j];
+        }
+
+        cout << fixed << setprecision(6);
+        cout << "Forward Difference Table\n\n";
+
+        for (int col = 0; col < n; col++)
+        {
+            for (int row = 0; row <= col; row++)
+                cout << setw(14) << diff[row][col - row];
+            cout << "\n";
+        }
+
+        double u = (X - x[0]) / h;
+
+        double dy_dx = 0.0;
+        dy_dx += diff[1][0];
+        if (n >= 3)
+            dy_dx += ((2 * u - 1) / 2.0) * diff[2][0];
+        if (n >= 4)
+            dy_dx += ((3 * u * u - 6 * u + 2) / 6.0) * diff[3][0];
+        if (n >= 5)
+            dy_dx += ((4 * u * u * u - 18 * u * u + 22 * u - 6) / 24.0) * diff[4][0];
+        dy_dx /= h;
+
+        double d2y_dx2 = 0.0;
+        if (n >= 3)
+            d2y_dx2 += diff[2][0];
+        if (n >= 4)
+            d2y_dx2 += (u - 1) * diff[3][0];
+        if (n >= 5)
+            d2y_dx2 += ((6 * u * u - 6 * u - 1) / 12.0) * diff[4][0];
+        d2y_dx2 /= (h * h);
+
+        double exact1 = f_prime(X);
+        double exact2 = f_double_prime(X);
+
+        cout << "\nNumerical f'(x)  = " << dy_dx << "\n";
+        cout << "Exact f'(x)      = " << exact1 << "\n";
+        cout << "Numerical f''(x) = " << d2y_dx2 << "\n";
+        cout << "Exact f''(x)     = " << exact2 << "\n";
+
+        cout << "Error f'(x)  (%) = " << fabs((exact1 - dy_dx) / exact1) * 100 << "\n";
+        cout << "Error f''(x) (%) = " << fabs((exact2 - d2y_dx2) / exact2) * 100 << "\n";
+    }
+
+    return 0;
+}
+
 ```
 
 #### Numerical Differentiation by Forward Interpolation Method Input
 
 ```
-add input here
+
+2
+6
+0.5 1.0
+0.65
+7
+1.0 1.6
+1.20
+
+
 ```
 
 #### Numerical Differentiation by Forward Interpolation Method Output
 
 ```
-add output here
+
+Testcase: 1
+Forward Difference Table
+
+      1.281250
+      1.596160      0.314910
+      2.128470      0.532310      0.217400
+      2.966080      0.837610      0.305300      0.087900
+      4.214890      1.248810      0.411200      0.105900      0.018000
+      6.000000      1.785110      0.536300      0.125100      0.019200      0.001200
+
+Numerical f'(x)  = 5.286475
+Exact f'(x)      = 5.286531
+Numerical f''(x) = 26.660000
+Exact f''(x)     = 25.772500
+Error f'(x)  (%) = 0.001064
+Error f''(x) (%) = 3.443593
+Testcase: 2
+Forward Difference Table
+
+      6.000000
+      8.466910      2.466910
+     11.782720      3.315810      0.848900
+     16.137330      4.354610      1.038800      0.189900
+     21.744640      5.607310      1.252700      0.213900      0.024000
+     28.843750      7.099110      1.491800      0.239100      0.025200      0.001200
+     37.700160      8.856410      1.757300      0.265500      0.026400      0.001200      0.000000
+
+Numerical f'(x)  = 38.015600
+Exact f'(x)      = 38.016000
+Numerical f''(x) = 106.080000
+Exact f''(x)     = 103.680000
+Error f'(x)  (%) = 0.001052
+Error f''(x) (%) = 2.314815
+
+
 ```
 
 ---
@@ -1625,19 +1772,182 @@ Second derivative: f''(xₙ) ≈ ∇²fₙ/h² + ∇³fₙ/h² + 11∇⁴fₙ/(1
 #### Numerical Differentiation by Backward Interpolation Method Code
 
 ```cpp
-// add your code here
+
+
+#include <bits/stdc++.h>
+using namespace std;
+
+double f(double x)
+{
+    return pow(x, 5) + 4 * pow(x, 4) + 1;
+}
+
+double f_prime(double x)
+{
+    return 5 * pow(x, 4) + 16 * pow(x, 3);
+}
+
+double f_double_prime(double x)
+{
+    return 20 * pow(x, 3) + 48 * pow(x, 2);
+}
+
+int main()
+{
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+
+    int test;
+    cin >> test;
+
+    for (int t = 1; t <= test; t++)
+    {
+        cout << "Testcase " << t << " : \n";
+
+        int n;
+        double a, b, X;
+        cin >> n >> a >> b >> X;
+
+        double h = (b - a) / (n - 1);
+
+        vector<double> x(n), y(n);
+        for (int i = 0; i < n; i++)
+        {
+            x[i] = a + i * h;
+            y[i] = f(x[i]);
+        }
+
+        vector<vector<double>> diff(n, vector<double>(n, 0.0));
+        for (int i = 0; i < n; i++)
+            diff[i][0] = y[i];
+
+        for (int j = 1; j < n; j++)
+            for (int i = n - 1; i >= j; i--)
+                diff[i][j] = diff[i][j - 1] - diff[i - 1][j - 1];
+
+        cout << "\nDifference Table:\n\n";
+        cout << fixed << setprecision(6);
+
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < n - i; j++)
+                cout << setw(14) << diff[i][j];
+            cout << "\n";
+        }
+
+        double u = (X - x[n - 1]) / h;
+
+        double dy_dx = diff[n - 1][1];
+        if (n >= 3)
+            dy_dx += (2 * u + 1) * diff[n - 1][2] / 2.0;
+        if (n >= 4)
+            dy_dx += (3 * u * u + 6 * u + 2) * diff[n - 1][3] / 6.0;
+
+        dy_dx /= h;
+
+        double d2y_dx2 = 0.0;
+        if (n >= 3)
+            d2y_dx2 += diff[n - 1][2];
+        if (n >= 4)
+            d2y_dx2 += (u + 1) * diff[n - 1][3];
+
+        d2y_dx2 /= (h * h);
+
+        double exact1 = f_prime(X);
+        double exact2 = f_double_prime(X);
+
+        cout << "\nNumerical f'(x)  = " << dy_dx << "\n";
+        cout << "Exact f'(x)      = " << exact1 << "\n";
+        cout << "Numerical f''(x) = " << d2y_dx2 << "\n";
+        cout << "Exact f''(x)     = " << exact2 << "\n";
+
+        cout << "Error f'(x)  (%) = " << fabs((exact1 - dy_dx) / exact1) * 100 << "\n";
+        cout << "Error f''(x) (%) = " << fabs((exact2 - d2y_dx2) / exact2) * 100 << "\n";
+    }
+
+    return 0;
+}
+
+
 ```
 
 #### Numerical Differentiation by Backward Interpolation Method Input
 
 ```
-add input here
+
+
+3
+5
+1.0 1.6
+1.5
+6
+1.0 1.5
+1.4
+7
+0.5 1.7
+1.6
+
+
 ```
 
 #### Numerical Differentiation by Backward Interpolation Method Output
 
 ```
-add output here
+
+
+Testcase 1 : 
+
+Difference Table:
+
+      6.000000      0.000000      0.000000      0.000000      0.000000
+     10.007382      4.007382      0.000000      0.000000
+     16.137330      6.129948      2.122566
+     25.091759      8.954429
+     37.700160
+
+Numerical f'(x)  = 79.381600
+Exact f'(x)      = 79.312500
+Numerical f''(x) = 174.687500
+Exact f''(x)     = 175.500000
+Error f'(x)  (%) = 0.087124
+Error f''(x) (%) = 0.462963
+Testcase 2 : 
+
+Difference Table:
+
+      6.000000      0.000000      0.000000      0.000000      0.000000      0.000000
+      8.466910      2.466910      0.000000      0.000000      0.000000
+     11.782720      3.315810      0.848900      0.000000
+     16.137330      4.354610      1.038800
+     21.744640      5.607310
+     28.843750
+
+Numerical f'(x)  = 63.133600
+Exact f'(x)      = 63.112000
+Numerical f''(x) = 149.180000
+Exact f''(x)     = 148.960000
+Error f'(x)  (%) = 0.034225
+Error f''(x) (%) = 0.147691
+Testcase 3 : 
+
+Difference Table:
+
+      1.281250      0.000000      0.000000      0.000000      0.000000      0.000000      0.000000
+      2.128470      0.847220      0.000000      0.000000      0.000000      0.000000
+      4.214890      2.086420      1.239200      0.000000      0.000000
+      8.466910      4.252020      2.165600      0.926400
+     16.137330      7.670420      3.418400
+     28.843750     12.706420
+     48.606970
+
+Numerical f'(x)  = 98.395100
+Exact f'(x)      = 98.304000
+Numerical f''(x) = 201.680000
+Exact f''(x)     = 204.800000
+Error f'(x)  (%) = 0.092672
+Error f''(x) (%) = 1.523438
+
+
 ```
 
 ---
