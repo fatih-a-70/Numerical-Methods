@@ -5,42 +5,118 @@
 * [Solution of Linear Equations](#solution-of-linear-equations)
 
   * [Gauss Elimination Method](#gauss-elimination-method)
+    - [Theory](#gauss-elimination-method-theory)
+    - [Code](#gauss-elimination-method-code)
+    - [Input](#gauss-elimination-method-input)
+    - [Output](#gauss-elimination-method-output)
   * [Gauss Jordan Elimination Method](#gauss-jordan-elimination-method)
+  * - [Theory](#gauss-jordan-elimination-method-theory)
+    - [Code](#gauss-jordan-elimination-method-code)
+    - [Input](#gauss-jordan-elimination-method-input)
+    - [Output](#gauss-jordan-elimination-method-output)
   * [LU Decomposition Method](#lu-decomposition-method)
+    - [Theory](#lu-decomposition-method-theory)
+    - [Code](#lu-decomposition-method-code)
+    - [Input](#lu-decomposition-method-input)
+    - [Output](#lu-decomposition-method-output)
   * [Matrix Inversion](#matrix-inversion)
+    - [Theory](#matrix-inversion-theory)
+    - [Code](#matrix-inversion-code)
+    - [Input](#matrix-inversion-input)
+    - [Output](#matrix-inversion-output)
 
 * [Solution of Non-Linear Equations](#solution-of-non-linear-equations)
 
   * [Bisection Method](#bisection-method)
+    - [Theory](#bisection-method-theory)
+    - [Code](#bisection-method-code)
+    - [Input](#bisection-method-input)
+    - [Output](#bisection-method-output)
   * [False Position Method](#false-position-method)
+    - [Theory](#false-position-method-theory)
+    - [Code](#false-position-method-code)
+    - [Input](#false-position-method-input)
+    - [Output](#false-position-method-output)
   * [Secant Method](#secant-method)
+    - [Theory](#secant-method-theory)
+    - [Code](#secant-method-code)
+    - [Input](#secant-method-input)
+    - [Output](#secant-method-output)
   * [Newton Raphson Method](#newton-raphson-method)
+    - [Theory](#newton-raphson-method-theory)
+    - [Code](#newton-raphson-method-code)
+    - [Input](#newton-raphson-method-input)
+    - [Output](#newton-raphson-method-output)
 
 * [Solution of Interpolation](#solution-of-interpolation)
 
   * [Newton's Forward Interpolation Method](#newtons-forward-interpolation-method)
+    - [Theory](#newtons-forward-interpolation-method-theory)
+    - [Code](#newtons-forward-interpolation-method-code)
+    - [Input](#newtons-forward-interpolation-method-input)
+    - [Output](#newtons-forward-interpolation-method-output)
   * [Newton's Backward Interpolation Method](#newtons-backward-interpolation-method)
+    - [Theory](#newtons-backward-interpolation-method-theory)
+    - [Code](#newtons-backward-interpolation-method-code)
+    - [Input](#newtons-backward-interpolation-method-input)
+    - [Output](#newtons-backward-interpolation-method-output)
   * [Newton's Divided Difference Method](#newtons-divided-difference-method)
+    - [Theory](#newtons-divided-difference-method-theory)
+    - [Code](#newtons-divided-difference-method-code)
+    - [Input](#newtons-divided-difference-method-input)
+    - [Output](#newtons-divided-difference-method-output)
 
 * [Solution of Ordinary Differential Equations (ODE)](#solution-of-ordinary-differential-equations-ode)
 
   * [Runge Kutta Method](#runge-kutta-method)
+    - [Theory](#runge-kutta-method-theory)
+    - [Code](#runge-kutta-method-code)
+    - [Input](#runge-kutta-method-input)
+    - [Output](#runge-kutta-method-output)
 
 * [Solution of Numerical Differentiation](#solution-of-numerical-differentiation)
 
   * [Numerical Differentiation by Forward Interpolation Method](#numerical-differentiation-by-forward-interpolation-method)
+    - [Theory](#numerical-differentiation-by-forward-interpolation-method-theory)
+    - [Code](#numerical-differentiation-by-forward-interpolation-method-code)
+    - [Input](#numerical-differentiation-by-forward-interpolation-method-input)
+    - [Output](#numerical-differentiation-by-forward-interpolation-method-output)
   * [Numerical Differentiation by Backward Interpolation Method](#numerical-differentiation-by-backward-interpolation-method)
+    - [Theory](#numerical-differentiation-by-backward-interpolation-method-theory)
+    - [Code](#numerical-differentiation-by-backward-interpolation-method-code)
+    - [Input](#numerical-differentiation-by-backward-interpolation-method-input)
+    - [Output](#numerical-differentiation-by-backward-interpolation-method-output)
 
 * [Solution of Numerical Integrations](#solution-of-numerical-integrations)
 
   * [Simpson's One-Third Rule](#simpsons-one-third-rule)
+    - [Theory](#simpsons-one-third-rule-theory)
+    - [Code](#simpsons-one-third-rule-code)
+    - [Input](#simpsons-one-third-rule-input)
+    - [Output](#simpsons-one-third-rule-output)
   * [Simpson's Three-Eighths Rule](#simpsons-three-eighths-rule)
+    - [Theory](#simpsons-three-eighths-rule-theory)
+    - [Code](#simpsons-three-eighths-rule-code)
+    - [Input](#simpsons-three-eighths-rule-input)
+    - [Output](#simpsons-three-eighths-rule-output)
 
 * [Solution of Curve Fitting Model](#solution-of-curve-fitting-model)
 
   * [Least Square Regression Method for Linear Equations](#least-square-regression-method-for-linear-equations)
+    - [Theory](#least-square-regression-method-for-linear-equations-theory)
+    - [Code](#least-square-regression-method-for-linear-equations-code)
+    - [Input](#least-square-regression-method-for-linear-equations-input)
+    - [Output](#least-square-regression-method-for-linear-equations-output)
   * [Least Square Regression Method for Transcendental Equations](#least-square-regression-method-for-transcendental-equations)
+    - [Theory](#least-square-regression-method-for-transcendental-equations-theory)
+    - [Code](#least-square-regression-method-for-transcendental-equations-code)
+    - [Input](#least-square-regression-method-for-transcendental-equations-input)
+    - [Output](#least-square-regression-method-for-transcendental-equations-output)
   * [Least Square Regression Method for Polynomial Equations](#least-square-regression-method-for-polynomial-equations)
+    - [Theory](#least-square-regression-method-for-polynomial-equations-theory)
+    - [Code](#least-square-regression-method-for-polynomial-equations-code)
+    - [Input](#least-square-regression-method-for-polynomial-equations-input)
+    - [Output](#least-square-regression-method-for-polynomial-equations-output)
 
 ---
 
@@ -51,23 +127,23 @@
 ### Gauss Elimination Method
 ---
 
-#### Theory
+#### Gauss Elimination Method Theory
 
 *Add theory here*
 
-#### Code
+#### Gauss Elimination Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Gauss Elimination Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Gauss Elimination Method Output
 
 ```
 add output here
@@ -78,23 +154,23 @@ add output here
 ### Gauss Jordan Elimination Method
 ---
 
-#### Theory
+#### Gauss Jordan Elimination Method Theory
 
 *Add theory here*
 
-#### Code
+#### Gauss Jordan Elimination Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Gauss Jordan Elimination Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Gauss Jordan Elimination Method Output
 
 ```
 add output here
@@ -105,23 +181,23 @@ add output here
 ### LU Decomposition Method
 ---
 
-#### Theory
+#### LU Decomposition Method Theory
 
 *Add theory here*
 
-#### Code
+#### LU Decomposition Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### LU Decomposition Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### LU Decomposition Method Output
 
 ```
 add output here
@@ -132,23 +208,23 @@ add output here
 ### Matrix Inversion
 ---
 
-#### Theory
+#### Matrix Inversion Theory
 
 *Add theory here*
 
-#### Code
+#### Matrix Inversion Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Matrix Inversion Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Matrix Inversion Output
 
 ```
 add output here
@@ -163,10 +239,7 @@ add output here
 ### Bisection Method
 ---
 
-#### Theory
-
-
-#### Theory
+#### Bisection Method Theory
 
 The bisection method is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. It is based on the property that a continuous function changes sign over an interval containing a root. The method begins with two initial points that lie on opposite sides of the root and repeatedly reduces the interval to improve the approximation.
 
@@ -227,7 +300,7 @@ With each iteration, the interval length is reduced by half. After n iterations,
 
 
 
-#### Code
+#### Bisection Method Code
 
 ```cpp
 #include <bits/stdc++.h>
@@ -306,7 +379,7 @@ int main()
 }
 ```
 
-#### Input
+#### Bisection Method Input
 
 ```
 3
@@ -318,7 +391,7 @@ int main()
 1 5 6
 ```
 
-#### Output
+#### Bisection Method Output
 
 ```
 Test case : 1
@@ -368,7 +441,7 @@ iteration is:13
 ### False Position Method
 ---
 
-#### Theory
+#### False Position Method Theory
 
 The false position method, also known as the regula falsi method, is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. It is based on the fact that a continuous function changes sign over an interval containing a root. The method starts with two initial points that lie on opposite sides of the root and improves the approximation using linear interpolation.
 
@@ -426,7 +499,7 @@ The false position method generally converges faster than the bisection method b
 
 
 
-#### Code
+#### False Position Method Code
 
 ```cpp
 #include<bits/stdc++.h>
@@ -495,7 +568,7 @@ int main(){
 
 ```
 
-#### Input
+#### False Position Method Input
 
 ```
 3
@@ -507,7 +580,7 @@ int main(){
 1 5 6
 ```
 
-#### Output
+#### False Position Method Output
 
 ```
 Test case : 1
@@ -558,23 +631,23 @@ iteration is:6
 ### Secant Method
 ---
 
-#### Theory
+#### Secant Method Theory
 
 *Add theory here*
 
-#### Code
+#### Secant Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Secant Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Secant Method Output
 
 ```
 add output here
@@ -585,23 +658,23 @@ add output here
 ### Newton Raphson Method
 ---
 
-#### Theory
+#### Newton Raphson Method Theory
 
 *Add theory here*
 
-#### Code
+#### Newton Raphson Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Newton Raphson Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Newton Raphson Method Output
 
 ```
 add output here
@@ -618,7 +691,7 @@ add output here
 ---
 
 
-#### Theory
+#### Newton's Forward Interpolation Method Theory
 
 
 Newton’s Forward Interpolation Method is a numerical technique used to estimate unknown values of a function from equally spaced tabulated data. 
@@ -699,7 +772,7 @@ P(x) = f₀ + uΔf₀ + u(u-1)/2! Δ²f₀ + u(u-1)(u-2)/3! Δ³f₀ + ... + u(u
 
 
 
-#### Code
+#### Newton's Forward Interpolation Method Code
 
 ```cpp
 #include <bits/stdc++.h>
@@ -789,7 +862,7 @@ int main()
 
 ```
 
-#### Input
+#### Newton's Forward Interpolation Method Input
 
 ```
 3
@@ -821,7 +894,7 @@ int main()
 60 70 45
 ```
 
-#### Output
+#### Newton's Forward Interpolation Method Output
 
 ```
 Test case : 1
@@ -890,7 +963,7 @@ error is:0.021
 
 ---
 
-#### Theory
+#### Newton's Backward Interpolation Method Theory
 
 Newton’s Backward Interpolation Method is a numerical technique used to estimate unknown values of a function from equally spaced tabulated data. 
 It constructs an interpolation polynomial using finite backward differences of the function values. 
@@ -969,7 +1042,7 @@ P(x) = fₙ + u∇fₙ + u(u+1)/2! ∇²fₙ + u(u+1)(u+2)/3! ∇³fₙ + ... + 
 - Higher-order differences may introduce rounding errors.
 
 
-#### Code
+#### Newton's Backward Interpolation Method Code
 
 ```cpp
 #include<bits/stdc++.h>
@@ -1058,7 +1131,7 @@ int main()
 
 ```
 
-#### Input
+#### Newton's Backward Interpolation Method Input
 
 ```
 3
@@ -1091,7 +1164,7 @@ int main()
 
 ```
 
-#### Output
+#### Newton's Backward Interpolation Method Output
 
 ```
 Test case : 1
@@ -1135,7 +1208,7 @@ error is : 0.000
 
 ---
 
-#### Theory
+#### Newton's Divided Difference Method Theory
 
 Newton’s Divided Difference Interpolation Method is a numerical technique used to estimate unknown values of a function from a set of **unequally spaced data points**. 
 It constructs an interpolation polynomial using **divided differences** of the function values. 
@@ -1234,7 +1307,7 @@ Where:
 
 
 
-#### Code
+#### Newton's Divided Difference Method Code
 
 ```cpp
 #include<bits/stdc++.h>
@@ -1323,7 +1396,7 @@ cout << fixed << setprecision(3);
 
 ```
 
-#### Input
+#### Newton's Divided Difference Method Input
 
 ```
 3
@@ -1353,7 +1426,7 @@ cout << fixed << setprecision(3);
 
 ```
 
-#### Output
+#### Newton's Divided Difference Method Output
 
 ```
 Test case : 1
@@ -1402,23 +1475,23 @@ error is :0.315%
 
 ---
 
-#### Theory
+#### Numerical Differentiation by Forward Interpolation Method Theory
 
 *Add theory here*
 
-#### Code
+#### Numerical Differentiation by Forward Interpolation Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Numerical Differentiation by Forward Interpolation Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Numerical Differentiation by Forward Interpolation Method Output
 
 ```
 add output here
@@ -1430,23 +1503,23 @@ add output here
 
 ---
 
-#### Theory
+#### Numerical Differentiation by Backward Interpolation Method Theory
 
 *Add theory here*
 
-#### Code
+#### Numerical Differentiation by Backward Interpolation Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Numerical Differentiation by Backward Interpolation Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Numerical Differentiation by Backward Interpolation Method Output
 
 ```
 add output here
@@ -1463,23 +1536,23 @@ add output here
 ---
 
 
-#### Theory
+#### Runge Kutta Method Theory
 
 *Add theory here*
 
-#### Code
+#### Runge Kutta Method Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Runge Kutta Method Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Runge Kutta Method Output
 
 ```
 add output here
@@ -1496,7 +1569,7 @@ add output here
 ---
 
 
-#### Theory
+#### Simpson's One-Third Rule Theory
 
 
 Simpson’s 1/3 Rule is a numerical integration method used to approximate the definite integral of a function when an exact analytical solution is difficult or impossible to obtain. It provides higher accuracy than the Trapezoidal Rule by approximating the integrand using parabolic arcs instead of straight lines.
@@ -1550,7 +1623,7 @@ Then Simpson’s 1/3 Rule is given by:
 
 
 
-#### Code
+#### Simpson's One-Third Rule Code
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1671,7 +1744,7 @@ int main()
 }
 ```
 
-#### Input
+#### Simpson's One-Third Rule Input
 
 ```
 
@@ -1714,7 +1787,7 @@ int main()
 
 ```
 
-#### Output
+#### Simpson's One-Third Rule Output
 
 ```
 Testcase: 1
@@ -1749,7 +1822,7 @@ Integral of f(x) from -1 to 3 is: 5.33333
 
 ---
 
-#### Theory 
+#### Simpson's Three-Eighths Rule Theory 
 
 
 
@@ -1808,7 +1881,7 @@ Then Simpson’s 3/8 Rule is given by:
 
 
 
-#### Code
+#### Simpson's Three-Eighths Rule Code
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1886,7 +1959,7 @@ int main()
 
 ```
 
-#### Input
+#### Simpson's Three-Eighths Rule Input
 
 ```
 
@@ -1914,7 +1987,7 @@ int main()
 
 ```
 
-#### Output
+#### Simpson's Three-Eighths Rule Output
 
 ```
 Testcase: 1
@@ -1950,23 +2023,23 @@ Integral of f(x) from 0 to 5 is: 1.37267
 
 --- 
 
-#### Theory
+#### Least Square Regression Method for Linear Equations Theory
 
 *Add theory here*
 
-#### Code
+#### Least Square Regression Method for Linear Equations Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Least Square Regression Method for Linear Equations Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Least Square Regression Method for Linear Equations Output
 
 ```
 add output here
@@ -1978,23 +2051,23 @@ add output here
 
 ---
 
-#### Theory
+#### Least Square Regression Method for Transcendental Equations Theory
 
 *Add theory here*
 
-#### Code
+#### Least Square Regression Method for Transcendental Equations Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Least Square Regression Method for Transcendental Equations Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Least Square Regression Method for Transcendental Equations Output
 
 ```
 add output here
@@ -2006,23 +2079,23 @@ add output here
 
 ---
 
-#### Theory
+#### Least Square Regression Method for Polynomial Equations Theory
 
 *Add theory here*
 
-#### Code
+#### Least Square Regression Method for Polynomial Equations Code
 
 ```cpp
 // add your code here
 ```
 
-#### Input
+#### Least Square Regression Method for Polynomial Equations Input
 
 ```
 add input here
 ```
 
-#### Output
+#### Least Square Regression Method for Polynomial Equations Output
 
 ```
 add output here
