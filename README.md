@@ -165,24 +165,202 @@ add output here
 
 #### Theory
 
-*Add theory here*
+
+#### Theory
+
+The bisection method is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. It is based on the property that a continuous function changes sign over an interval containing a root. The method begins with two initial points that lie on opposite sides of the root and repeatedly reduces the interval to improve the approximation.
+
+The given equation is usually a polynomial of the form  
+aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀ = 0,  
+which is continuous over the chosen interval. At each iteration, the interval is divided into two equal parts, and the subinterval that contains the sign change is selected. This process is continued until the root is obtained within the desired accuracy.
+
+
+
+#### Basic Formula
+
+**Midpoint Calculation**
+```
+c = (a + b) / 2
+```
+
+#### Notation
+- `a,b` : endpoints of the interval
+- `c` : midpoint of the interval
+- `f(x)` : given nonlinear function
+- - `aₙ, aₙ₋₁, … , a₀` : coefficients of the polynomial
+- `n` : number of iterations
+
+#### Convergence Behavior
+
+With each iteration, the interval length is reduced by half. After n iterations, the maximum possible error becomes `(b − a) / 2ⁿ`. Hence, the bisection method shows linear convergence.
+
+#### Steps to Apply
+
+1. Select two values a and b such that `f(a)*f(b) < 0`.
+2. Calculate the midpoint `c = (a + b) / 2`.
+3. Evaluate `f(c)`.
+4. Replace a or b based on the sign of `f(c)`.
+5. Repeat until the required accuracy is achieved.
+
+
+#### Conditions of Applicability
+
+- The function must be continuous over the interval.
+- The initial interval must contain a sign change.
+- Only real roots can be determined.
+  
+
+#### Advantages
+
+- Simple and easy to understand.
+- Guaranteed convergence under proper conditions.
+- Stable and reliable for a wide range of problems.
+
+
+#### Limitations
+
+- Converges slowly compared to other methods.
+- Not suitable when very high accuracy is required quickly.
+- Cannot be used if the initial interval does not contain a sign change.
+
+
+
+
 
 #### Code
 
 ```cpp
-// add your code here
+#include <bits/stdc++.h>
+using namespace std;
+
+int degree;
+vector<double> coeff;
+
+double f(double x)
+{
+    double val = 0;
+    double d = degree;
+    int n = coeff.size();
+    for (int i = 0; i < n; i++)
+    {
+        val += coeff[i] * pow(x, d);
+        d--;
+    }
+    return val;
+}
+
+int main()
+{
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+
+    int t;
+    cin >> t;
+
+    for (int test = 1; test <= t; test++)
+    {
+        cout << "Test case : " << test << endl;
+
+        cin >> degree;
+        coeff.resize(degree + 1);
+        for (int i = 0; i <= degree; i++)
+            cin >> coeff[i];
+
+        double xmax = sqrt((coeff[1] / coeff[0]) * (coeff[1] / coeff[0])
+                           - 2 * (coeff[2] / coeff[0]));
+
+        double root = 0;
+        double e = 0.0001;
+
+        for (double i = -xmax; i <= xmax; i += 0.5)
+        {
+            double a = i;
+            double b = i + 0.5;
+
+            if (f(a) * f(b) < 0)
+            {
+                root++;
+                int it = 0;
+                double c;
+
+                do
+                {
+                    it++;
+                    c = (a + b) / 2.0;
+
+                    if (f(a) * f(c) < 0)
+                        b = c;
+                    else
+                        a = c;
+
+                } while (fabs(b - a) > e);
+
+                cout << "the root " << root << " is: " << c << endl;
+                cout << "search interval [" << i << "," << i + 0.5 << "]" << endl;
+                cout << "iteration is:" << it << endl << endl;
+            }
+        }
+        cout << endl;
+    }
+    return 0;
+}
 ```
 
 #### Input
 
 ```
-add input here
+3
+4
+1 0 -5 0 4
+3
+1 -6 11 -6
+2
+1 5 6
 ```
 
 #### Output
 
 ```
-add output here
+Test case : 1
+the root 1 is: -1.99999
+search interval [-2.16228,-1.66228]
+iteration is:13
+
+the root 2 is: -0.999985
+search interval [-1.16228,-0.662278]
+iteration is:13
+
+the root 3 is: 1.00001
+search interval [0.837722,1.33772]
+iteration is:13
+
+the root 4 is: 2.00001
+search interval [1.83772,2.33772]
+iteration is:13
+
+
+Test case : 2
+the root 1 is: 0.999981
+search interval [0.758343,1.25834]
+iteration is:13
+
+the root 2 is: 1.99998
+search interval [1.75834,2.25834]
+iteration is:13
+
+the root 3 is: 2.99998
+search interval [2.75834,3.25834]
+iteration is:13
+
+
+Test case : 3
+the root 1 is: -3.00002
+search interval [-3.10555,-2.60555]
+iteration is:13
+
+the root 2 is: -2.00002
+search interval [-2.10555,-1.60555]
+iteration is:13
 ```
 
 ---
@@ -192,24 +370,187 @@ add output here
 
 #### Theory
 
-*Add theory here*
+The false position method, also known as the regula falsi method, is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. It is based on the fact that a continuous function changes sign over an interval containing a root. The method starts with two initial points that lie on opposite sides of the root and improves the approximation using linear interpolation.
+
+The given equation is usually a polynomial of the form  
+aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀ = 0,  
+which is continuous over the chosen interval. Instead of dividing the interval equally, the false position method estimates the root by finding the point where the straight line joining the function values at the endpoints intersects the x-axis. The interval is then updated while keeping the root bracketed.
+
+#### Basic Formula
+
+**Root Approximation**
+
+```
+c = (a*f(b) - b*f(a)) / (f(b) - f(a))
+```
+
+
+#### Notation
+- `a, b` : endpoints of the interval  
+- `c` : approximate root  
+- `f(x)` : given nonlinear function
+- `aₙ, aₙ₋₁, … , a₀` : coefficients of the polynomial  
+- `f(a), f(b)` : function values at the endpoints  
+- `n` : number of iterations  
+
+#### Convergence Behavior
+
+The false position method generally converges faster than the bisection method because it uses function values to estimate the root. However, the convergence is linear and may slow down if one endpoint remains unchanged over several iterations.
+
+#### Steps to Apply
+
+1. Select two values a and b such that `f(a)*f(b) < 0`.
+2. Compute the approximation  
+   `c = (a*f(b) - b*f(a)) / (f(b) - f(a))`.
+3. Evaluate `f(c)`.
+4. Replace a or b based on the sign of `f(c)`.
+5. Repeat until the required accuracy is achieved.
+
+#### Conditions of Applicability
+
+- The function must be continuous over the interval.
+- The initial interval must contain a sign change.
+- Only real roots can be determined.
+
+#### Advantages
+
+- Faster convergence than the bisection method in many cases.
+- Guaranteed convergence when the root is bracketed.
+- Simple to implement.
+
+#### Limitations
+
+- Convergence may slow down if one endpoint remains fixed.
+- Still slower compared to Newton–Raphson type methods.
+- Requires a valid initial bracketing interval.
+
+
 
 #### Code
 
 ```cpp
-// add your code here
+#include<bits/stdc++.h>
+using namespace std;
+int degree;
+vector<double>coeff(degree+1);
+ double f(double x){
+        double val=0;
+     double d=degree;
+     int n=coeff.size();
+     for(int i=0;i<n;i++){
+           //  cout<<degree<<endl;
+        double t=coeff[i]*(pow(x,d));
+        val+=t;
+        d--;
+     }
+
+   return val;
+ }
+int main(){
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+   int t;
+   cin>>t;
+   for(int test=1;test<=t;test++){
+
+   cout<<"Test case : "<<test<<endl;
+  // cout<<"please enter the degree of polynomial equation :";
+    cin>>degree;
+ coeff.resize(degree + 1);
+    //cout<<"please enter the coefficient of polynomial :";
+    for(int i=0;i<degree+1;i++)cin>>coeff[i];
+    double xmax=sqrt((coeff[1]/coeff[0])*(coeff[1]/coeff[0])-2*(coeff[2]/coeff[0]));
+  double a,b,c,root=0;
+  for(double i=-xmax;i<=xmax;i+=0.5){
+        a=i;
+      b=i+0.5;
+        double fa=f(a),fb=f(b);
+   // cout<<a<<" "<<b<<" "<<fa*fb<<endl;
+    if(fa*fb<0){
+       double it=0;
+       root++;
+   double e=0.0001;
+  do{
+        it++;
+
+     c=a-f(a)*((b-a)/(f(b)-f(a)));
+   // cout<<"a="<<a<<" f(a)="<<f(a)<<" b="<<b<<" f(b)="<<f(b)<<" c="<<c<<" f(c)="<<f(c)<<endl;
+    if(fabs(c)<=e) break;
+    if(f(c)*f(a)<0)b=c;
+    else a=c;
+  }while(fabs(f(c))> e && fabs(b-a)>e);
+   cout<<"the root "<< root<<" is: "<<c<<endl;
+    cout<<"search interval ["<<i<<","<<i+0.5<<"]"<<endl;
+    cout<<"iteration is:"<<it<<endl<<endl;
+    }
+  }
+  cout<<endl;
+   }
+ return 0;
+
+
+}
+
+
+
 ```
 
 #### Input
 
 ```
-add input here
+3
+4
+1 0 -5 0 4
+3
+1 -6 11 -6
+2
+1 5 6
 ```
 
 #### Output
 
 ```
-add output here
+Test case : 1
+the root 1 is: -2
+search interval [-2.16228,-1.66228]
+iteration is:8
+
+the root 2 is: -1
+search interval [-1.16228,-0.662278]
+iteration is:3
+
+the root 3 is: 1
+search interval [0.837722,1.33772]
+iteration is:3
+
+the root 4 is: 2
+search interval [1.83772,2.33772]
+iteration is:11
+
+
+Test case : 2
+the root 1 is: 1.00001
+search interval [0.758343,1.25834]
+iteration is:8
+
+the root 2 is: 1.99993
+search interval [1.75834,2.25834]
+iteration is:2
+
+the root 3 is: 2.99998
+search interval [2.75834,3.25834]
+iteration is:8
+
+
+Test case : 3
+the root 1 is: -2.99995
+search interval [-3.10555,-2.60555]
+iteration is:4
+
+the root 2 is: -2.00006
+search interval [-2.10555,-1.60555]
+iteration is:6
+
 ```
 
 ---
