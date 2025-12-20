@@ -631,7 +631,7 @@ iteration is:6
 ### Secant Method
 ---
 
-#### Theory
+#### Secant Method Theory
 
 The secant method is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. It is similar to the Newton–Raphson method but does not require the computation of derivatives. Instead of using a tangent, it approximates the derivative using a secant line formed by two previous points.
 
@@ -875,10 +875,10 @@ iteration is = 5
 
 ---
 
-### Newton–Raphson Method
+### Newton Raphson Method
 ---
 
-#### Theory
+#### Newton Raphson Method Theory
 
 The Newton–Raphson method is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. Unlike bracketing methods, it starts from a single initial guess and uses the tangent to the curve to obtain successive approximations of the root. The method is based on the idea that the tangent at a point near the root will intersect the x-axis close to the actual root.
 
