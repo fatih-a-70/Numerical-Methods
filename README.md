@@ -183,24 +183,331 @@ add output here
 
 #### LU Decomposition Method Theory
 
-*Add theory here*
+The LU decomposition method is a numerical technique used to solve a system of linear equations by factorizing the coefficient matrix into a lower triangular matrix and an upper triangular matrix. Instead of solving the system AX = B directly, the matrix A is decomposed into two simpler matrices, which makes the solution process more efficient.
+
+The given system usually involves a square coefficient matrix with non-zero pivot elements. Such a matrix can be decomposed into the product of a lower triangular matrix L and an upper triangular matrix U.
+
+#### Formula
+
+Matrix Decomposition:
+
+```
+A = LU
+```
+
+
+
+#### Notation
+
+- `A` : coefficient matrix  
+- `L = [lᵢⱼ]` : lower triangular matrix  
+- `U = [uᵢⱼ]` : upper triangular matrix  
+- `X` : solution vector  
+- `B` : constant vector  
+- `Y` : intermediate vector  
+
+#### Process
+
+**Step 1: Forward Substitution**
+
+Solve:
+
+```
+LY = B
+```
+
+
+using forward substitution
+
+```
+yᵢ = bᵢ − Σ (lᵢⱼ yⱼ); j = 1 to i−1
+```
+
+
+
+**Step 2: Backward Substitution**
+
+Solve:
+
+```
+UX = Y
+```
+
+
+using backward substitution
+
+```
+xᵢ = (1 / uᵢᵢ) [ yᵢ − Σ (uᵢⱼ xⱼ) ]; j = i+1 to n
+```
+
+
+
+#### Steps to Apply
+
+1. Decompose the coefficient matrix A into L and U.
+2. Solve LY = B using forward substitution.
+3. Solve UX = Y using backward substitution.
+4. Obtain the solution vector X.
+
+#### Conditions of Applicability
+
+- The coefficient matrix must be square.
+- Pivot elements must be non-zero.
+- Pivoting may be required for numerical stability.
+
+#### Advantages
+
+- More efficient than repeated Gauss elimination.
+- Suitable for solving multiple systems with the same coefficient matrix.
+- Reduces computational effort after decomposition.
+
+#### Limitations
+
+- Decomposition fails for singular matrices.
+- Numerical errors may occur without pivoting.
+- Additional storage is required for L and U matrices.
+
+
 
 #### LU Decomposition Method Code
 
 ```cpp
-// add your code here
+#include<bits/stdc++.h>
+using namespace std;
+void print(vector<vector<double>>a)
+{
+    for(int i=0; i<a.size(); i++)
+    {
+        for(int j=0; j<a.size(); j++)
+        {
+            cout<<a[i][j]<<" ";
+
+        }
+        cout<<endl;
+
+    }
+    cout<<endl;
+    return ;
+}
+int main()
+{
+//cout<<"ok"<<endl;
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+   int t;
+   cin>>t;
+   for(int test=1;test<=t;test++){
+
+   cout<<"Test case : "<<test<<endl;
+    int n;
+   //cout<<"enter the no of eqaution:";
+    cin>>n;
+    //cout<<"enter the augmented matrix:"<<endl;
+    vector<vector<double>>a(n,vector<double>(n)),L(n,vector<double>(n,0)),U(n,vector<double>(n,0));
+    vector<double>b(n,0),x(n,0),y(n,0);
+    int r=0;
+    for(int i=0; i<n; i++)
+    {
+        for(int j=0; j<n+1; j++)
+        {
+            if(j==n)
+            {
+                cin>>b[r];
+                r++;
+            }
+            else cin>>a[i][j];
+
+        }
+    }
+    bool f=false;
+    for(int i=0; i<n; i++)
+    {
+        for(int j=i; j<n; j++)
+        {
+            double sum=0;
+            for(int k=0; k<i; k++)
+            {
+                sum+=L[i][k]*U[k][j];
+            }
+            U[i][j]=a[i][j]-sum;
+        }
+        for(int j=i; j<n; j++)
+        {
+            double sum=0;
+            for(int k=0; k<i; k++)
+            {
+                sum+=L[j][k]*U[k][i];
+            }
+            if(U[i][i]!=0)
+            {
+                L[j][i]=(a[j][i]-sum)/U[i][i];
+
+            }
+            else
+            {
+                f=true;
+            }
+
+        }
+
+    }
+    cout<<"L matrix is : "<<endl;
+    print(L);
+    cout<<"U matrix is :"<<endl;
+    print(U);
+    for(int i=0; i<n; i++)
+    {
+        double sum=0;
+        for(int j=0; j<i; j++)
+        {
+            sum+=L[i][j]*y[j];
+        }
+        y[i]=b[i]-sum;
+    }
+    cout<<"Y matrix is :"<<endl;
+    for(int i=0; i<n; i++)
+    {
+        cout<<y[i]<<endl;
+    }
+    cout<<endl;
+    if(f)
+    {
+
+        if(y[n-1]==0)
+        {
+            cout<<"INFINITE SOLUTION "<<endl;
+        }
+        else cout<<"NO solution"<<endl;
+
+    }
+    else
+    {
+        cout<<"Unique solution "<<endl;
+        for(int i=n-1; i>=0; i--)
+        {
+            double sum=0;
+            for(int j=i+1; j<n; j++)
+            {
+                sum+=U[i][j]*x[j];
+            }
+            x[i]=(y[i]-sum)/U[i][i];
+        }
+        cout<<"The solution is (x1,x2,x3....) :";
+        for(int i=0; i<n; i++)cout<<x[i]<<" ";
+        cout<<endl;
+    }
+    cout<<endl<<endl;
+   }
+    return 0;
+}
 ```
 
 #### LU Decomposition Method Input
 
 ```
-add input here
+4
+5
+2 1 -1 3 2 9
+1 3 2 -1 1 8
+3 2 4 1 -2 20
+2 1 3 2 1 17
+1 -1 2 3 4 15
+
+3
+2 3 -1 5
+4 1 2 6
+-2 5 3 12
+
+2
+1 1 2
+2 2 4
+
+2
+1 1 2
+2 2 5
 ```
 
 #### LU Decomposition Method Output
 
 ```
-add output here
+Test case : 1
+L matrix is : 
+1 0 0 0 0 
+0.5 1 0 0 0 
+1.5 0.2 1 0 0 
+1 0 0.8 1 0 
+0.5 -0.6 0.8 1.71429 1 
+
+U matrix is :
+2 1 -1 3 2 
+0 2.5 2.5 -2.5 0 
+0 0 5 -3 -5 
+0 0 0 1.4 3 
+0 0 0 0 1.85714 
+
+Y matrix is :
+9
+3.5
+5.8
+3.36
+2.2
+
+Unique solution 
+The solution is (x1,x2,x3....) :5.15385 -1 2.26154 -0.138462 1.18462 
+
+
+Test case : 2
+L matrix is : 
+1 0 0 
+2 1 0 
+-1 -1.6 1 
+
+U matrix is :
+2 3 -1 
+0 -5 4 
+0 0 8.4 
+
+Y matrix is :
+5
+-4
+10.6
+
+Unique solution 
+The solution is (x1,x2,x3....) :0.416667 1.80952 1.2619 
+
+
+Test case : 3
+L matrix is : 
+1 0 
+2 0 
+
+U matrix is :
+1 1 
+0 0 
+
+Y matrix is :
+2
+0
+
+INFINITE SOLUTION 
+
+
+Test case : 4
+L matrix is : 
+1 0 
+2 0 
+
+U matrix is :
+1 1 
+0 0 
+
+Y matrix is :
+2
+1
+
+NO solution
+
+
 ```
 
 ---
@@ -295,8 +602,6 @@ With each iteration, the interval length is reduced by half. After n iterations,
 - Converges slowly compared to other methods.
 - Not suitable when very high accuracy is required quickly.
 - Cannot be used if the initial interval does not contain a sign change.
-
-
 
 
 
@@ -437,6 +742,8 @@ iteration is:13
 ```
 
 ---
+
+
 
 ### False Position Method
 ---
@@ -2399,24 +2706,125 @@ Error f''(x) (%) = 1.523438
 
 #### Runge Kutta Method Theory
 
-*Add theory here*
+The Runge–Kutta fourth order method is a numerical technique used to approximate the solution of first-order ordinary differential equations of the form dy/dx = f(x, y). It improves accuracy by combining weighted slopes evaluated at different points within each step.
+
+The method provides a good balance between accuracy and computational effort and is widely used for solving initial value problems.
+
+#### Formula
+
+For step size h:
+
+
+```
+k₁ = h*f(xₙ, yₙ)
+k₂ = h*f(xₙ + h/2, yₙ + k₁/2)
+k₃ = h*f(xₙ + h/2, yₙ + k₂/2)
+k₄ = h*f(xₙ + h, yₙ + k₃)
+
+yₙ₊₁ = yₙ + (1/6)*(k₁ + 2k₂ + 2k₃ + k₄)
+```
+
+
+
+#### Notation
+
+- `xₙ` : current values independent variable
+- `yₙ` : current approximate value of the solution y at xₙ
+- `yₙ₊₁` : next approximate value of the solution
+- `h` : step size  
+- `f(x, y)` : given differential equation  
+
+#### Steps to Apply
+
+1. Choose the initial values x₀ and y₀.
+2. Select a suitable step size h.
+3. Compute k₁, k₂, k₃, and k₄ using the given formulas.
+4. Calculate yₙ₊₁.
+5. Repeat for the required interval.
+
+#### Conditions of Applicability
+
+- The differential equation must be of first order.
+- The function f(x, y) should be continuous.
+- Initial conditions must be given.
+
+#### Advantages
+
+- High accuracy compared to lower-order methods.
+- Does not require higher derivatives.
+- Widely used in practical applications.
+
+#### Limitations
+
+- Requires more computations per step.
+- Fixed step size may reduce efficiency.
+- Not suitable for stiff differential equations.
 
 #### Runge Kutta Method Code
 
 ```cpp
-// add your code here
+#include <bits/stdc++.h>
+using namespace std;
+
+double f(double x, double y)
+{
+    return (x - y) / 2.0;
+}
+
+int main()
+{
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+
+    double x0, y0, xn, h;
+    cin >> x0 >> y0;
+    cin >> xn;
+    cin >> h;
+
+    double x = x0;
+    double y = y0;
+
+    int n = (xn - x0) / h;
+
+    for (int i = 0; i < n; i++)
+    {
+        double k1 = h * f(x, y);
+        double k2 = h * f(x + h / 2.0, y + k1 / 2.0);
+        double k3 = h * f(x + h / 2.0, y + k2 / 2.0);
+        double k4 = h * f(x + h, y + k3);
+
+        y = y + (k1 + 2*k2 + 2*k3 + k4) / 6.0;
+        x = x + h;
+    }
+
+    cout << fixed << setprecision(5);
+    cout << "Initial x0: " << x0 << endl;
+    cout << "Initial y0: " << y0 << endl;
+    cout << "Final x: " << xn << endl;
+    cout << "Step h: " << h << endl;
+    cout << "The value of y at x is: " << y << endl;
+
+    return 0;
+}
 ```
 
 #### Runge Kutta Method Input
 
 ```
-add input here
+0
+1
+2
+0.1
 ```
 
 #### Runge Kutta Method Output
 
 ```
-add output here
+Initial x0: 0.00000
+Initial y0: 1.00000
+Final x: 2.00000
+Step h: 0.10000
+The value of y at x is: 1.10364
 ```
 
 ---
