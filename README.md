@@ -631,53 +631,489 @@ iteration is:6
 ### Secant Method
 ---
 
-#### Secant Method Theory
+#### Theory
 
-*Add theory here*
+The secant method is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. It is similar to the Newton–Raphson method but does not require the computation of derivatives. Instead of using a tangent, it approximates the derivative using a secant line formed by two previous points.
+
+The given equation is usually a polynomial of the form  
+aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀ = 0.  
+This method is not a bracketing method and requires two initial guesses close to the root.
+
+#### Basic Formula
+
+**Iterative Formula**
+
+```
+xₙ₊₁ = xₙ - f(xₙ) * (xₙ - xₙ₋₁) / [f(xₙ) - f(xₙ₋₁)]
+```
+
+
+#### Notation
+- `xₙ, xₙ₋₁` : previous approximations of the root  
+- `xₙ₊₁` : next approximation of the root
+- `f(x)` : given nonlinear function  
+- `aₙ, aₙ₋₁, … , a₀` : coefficients of the polynomial  
+- `n` : number of iterations  
+
+#### Convergence Behavior
+
+The secant method converges faster than the bisection and false position methods but slower than the Newton–Raphson method. Its convergence is superlinear but not quadratic.
+
+#### Steps to Apply
+
+1. Choose two initial guesses x₀ and x₁.
+2. Evaluate f(x₀) and f(x₁).
+3. Compute the next approximation using the secant formula.
+4. Replace x₀ and x₁ with the latest values.
+5. Repeat until the required accuracy is achieved.
+
+#### Conditions of Applicability
+
+- The function must be continuous near the root.
+- Two initial guesses are required.
+- The difference `f(xₙ) - f(xₙ₋₁)` must not be zero.
+- Only real roots can be determined.
+
+#### Advantages
+
+- Does not require derivative calculation.
+- Faster convergence than Newton–Raphson in some cases where derivatives are costly.
+- More efficient than bracketing methods.
+
+#### Limitations
+
+- Not a bracketing method; convergence is not guaranteed.
+- Slower and less stable than Newton–Raphson.
+- Sensitive to the choice of initial guesses.
 
 #### Secant Method Code
 
 ```cpp
-// add your code here
+#include<bits/stdc++.h>
+using namespace std;
+vector<double>coeff;
+void print(vector<double>coeff)
+{
+    int power=coeff.size()-1;
+    bool m=false;
+    for(int i=0; i<coeff.size(); i++)
+    {
+        if(coeff[i]==0)
+        {
+            power--;
+            continue;
+        }
+        if(power==0)
+        {
+            if(coeff[i]>0)cout<<"+";
+            //else cout<<"-";
+            cout<<coeff[i];
+            continue;
+        }
+        if(!m)
+        {
+            m=true;
+            cout<<coeff[i]<<"X^"<<power;
+        }
+        else
+        {
+            if(coeff[i]>0)cout<<"+";
+            //else cout<<"-";
+            cout<<coeff[i]<<"X^"<<power;
+        }
+        power--;
+    }
+    cout<<"=0"<<endl;
+
+}
+double f(double x)
+{
+    double val=0;
+    double power=coeff.size()-1;
+    for(int i=0; i<coeff.size(); i++)
+    {
+        val+= coeff[i]* pow(x,power);
+        power--;
+    }
+    return val;
+
+}
+int main()
+{
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+    int t;
+    cin>>t;
+    for(int test=1; test<=t; test++)
+    {
+
+        cout<<"Test case : "<<test<<endl;
+        int degree;
+//cout<<"enter the degree: ";
+        cin>>degree;
+//cout<<"enter the coefficient :";
+
+        for(int i=0; i<=degree; i++)
+        {
+            int x;
+            cin>>x;
+            coeff.push_back(x);
+        }
+        cout<<"equation is: ";
+        print(coeff);
+        cout<<endl;
+        double xmax=0,e=0.001;
+        for(int i=0; i<coeff.size(); i++)
+        {
+            double temp=coeff[i]/coeff[0];
+            xmax=max(xmax,temp);
+        }
+        xmax++;
+        double c=-xmax;
+        while(c<=xmax)
+        {
+            double x0=c;
+            double x1=c+0.45;
+            double fx0=f(x0),fx1=f(x1);
+            if(fx0*fx1<0)
+            {
+                cout<<"search interval is: ["<<x0<<","<<x1<<"]"<<endl;
+                int it=0;
+                do
+                {
+                    double x2=x1-f(x1)*((x1-x0)/(fx1-fx0));
+                    it++;
+                    double fx2=f(x2);
+                    if(abs(x1-x2)<e && fx2<e)
+                    {
+                        cout<<"root is ="<<x2<<endl<<"iteration is = "<<it<<endl<<endl;
+                        break;
+                    }
+                    x0=x1;
+                    x1=x2;
+                    fx0=fx1;
+                    fx1=fx2;
+
+                }
+                while(1);
+            }
+            c=c+0.45;
+        }
+        coeff.clear();
+       cout<<endl<<endl;
+
+    }
+        return 0;
+    }
 ```
 
 #### Secant Method Input
 
 ```
-add input here
+3
+4
+1 0 -5 0 4
+4
+1 -8 18 -8 -15
+5
+1 0 -7 0 10 -4
+
 ```
 
 #### Secant Method Output
 
 ```
-add output here
+Test case : 1
+equation is: 1X^4-5X^2+4=0
+
+search interval is: [-2.3,-1.85]
+root is =-2
+iteration is = 5
+
+search interval is: [-1.4,-0.95]
+root is =-1
+iteration is = 3
+
+search interval is: [0.85,1.3]
+root is =1
+iteration is = 4
+
+search interval is: [1.75,2.2]
+root is =2
+iteration is = 5
+
+
+
+Test case : 2
+equation is: 1X^4-8X^3+18X^2-8X^1-15=0
+
+search interval is: [-1,-0.55]
+root is =-0.645751
+iteration is = 4
+
+search interval is: [4.4,4.85]
+root is =4.64575
+iteration is = 4
+
+
+
+Test case : 3
+equation is: 1X^5-7X^3+10X^1-4=0
+
+search interval is: [0.25,0.7]
+root is =0.470683
+iteration is = 6
+
+search interval is: [0.7,1.15]
+root is =0.99999
+iteration is = 5
+
+search interval is: [2.05,2.5]
+root is =2.34292
+iteration is = 5
 ```
 
 ---
 
-### Newton Raphson Method
+### Newton–Raphson Method
 ---
 
-#### Newton Raphson Method Theory
+#### Theory
 
-*Add theory here*
+The Newton–Raphson method is a numerical technique used to find a real root of a nonlinear equation f(x) = 0. Unlike bracketing methods, it starts from a single initial guess and uses the tangent to the curve to obtain successive approximations of the root. The method is based on the idea that the tangent at a point near the root will intersect the x-axis close to the actual root.
+
+The given equation is usually a polynomial of the form  
+aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀ = 0.  
+This method is not a bracketing method, so convergence depends strongly on the choice of the initial guess.
+
+#### Basic Formula
+
+**Iterative Formula**
+
+```
+xₙ₊₁ = xₙ - f(xₙ) / f′(xₙ)
+```
+
+
+
+#### Notation
+- `xₙ` : current approximation  
+- `xₙ₊₁` : next approximation  
+- `f(x)` : given nonlinear function  
+- `f′(x)` : derivative of the function  
+- `aₙ, aₙ₋₁, … , a₀` : coefficients of the polynomial  
+- `n` : number of iterations  
+
+#### Convergence Behavior
+
+When the initial guess is chosen close to the root, the Newton–Raphson method converges very rapidly and exhibits quadratic convergence. However, poor initial guesses may lead to slow convergence or divergence.
+
+#### Steps to Apply
+
+1. Choose an initial guess x₀.
+2. Compute the derivative f′(x).
+3. Calculate the next approximation using  
+   `xₙ₊₁ = xₙ - f(xₙ) / f′(xₙ)`.
+4. Repeat until the required accuracy is achieved.
+
+#### Conditions of Applicability
+
+- The function must be differentiable near the root.
+- The derivative should not be zero at the root.
+- A good initial guess is required for convergence.
+- Only real roots can be determined.
+
+#### Advantages
+
+- Very fast convergence near the root.
+- Requires only one initial guess.
+- Highly efficient compared to bracketing methods.
+
+#### Limitations
+
+- Not a bracketing method; convergence is not guaranteed.
+- Fails if the derivative becomes zero or very small.
+- Sensitive to the choice of the initial guess.
+
+
 
 #### Newton Raphson Method Code
 
 ```cpp
-// add your code here
+#include<bits/stdc++.h>
+using namespace std;
+int degree;
+vector<double>coeff;
+void print()
+{
+    int d=degree;
+    bool m=true;
+    for(int i=0; i<degree+1; i++)
+    {
+        if(m)
+        {
+            cout<<coeff[i]<<"X^"<<d;
+            m=false;
+            d--;
+            continue;
+
+        }
+        if(coeff[i]==0)
+        {
+            d--;
+            continue;
+        }
+
+        if(coeff[i]>0)cout<<"+";
+        if(i!=degree)cout<<coeff[i]<<"X^"<<d;
+        else cout<<coeff[i];
+        d--;
+    }
+    cout<<"=0"<<endl;
+}
+double f(double x)
+{
+
+    double val=0;
+    double deg=coeff.size()-1;
+    for(int i=0; i<coeff.size(); i++)
+    {
+        val+= coeff[i]* pow(x,deg);
+        deg--;
+    }
+    return val;
+}
+double df(double x)
+{
+    double val=0;
+    double deg=coeff.size()-1;
+    for(int i=0; i<coeff.size()-1; i++)
+    {
+        val+=coeff[i] *deg* pow(x,deg-1);
+        deg--;
+    }
+    return val;
+
+}
+int main()
+{
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+    int t;
+    cin>>t;
+    for(int test=1; test<=t; test++)
+    {
+
+        cout<<"Test case : "<<test<<endl;
+        //cout<<"enter degree:";
+        cin>>degree;
+       // cout<<"enter the coefficient:";
+        coeff.resize(degree+1);
+        for(int i=0; i<degree+1; i++)
+        {
+            cin>>coeff[i];
+        }
+        cout<<"equation is: ";
+        print();
+        double xmax=sqrt((coeff[1]/coeff[0])*(coeff[1]/coeff[0])-2*(coeff[2]/coeff[0]));
+        double c=-xmax;
+        double num=0,e=0.00001;
+        while(c<=xmax)
+        {
+            double x0=c,x1=c+0.65;
+            double fx0=f(x0),fx1=f(x1);
+            if(fx0*fx1<0)
+            {
+                num++;
+                cout<<"search interval is ["<<x0<<","<<x1<<"]"<<endl;
+                int it=0;
+                do
+                {
+                    double df1=df(x1);
+                    double x2=x1-(fx1/df1);
+                    double fx2=f(x2);
+                    it++;
+                    if(abs(x2-x1)<e|| abs(fx2-fx1)<e)
+                    {
+                        cout<<"the root "<< num<<" is: "<<x2<<endl;
+                        cout<<"iteration is:"<<it<<endl<<endl;
+                        break;
+                    }
+                    x1=x2;
+                    fx1=fx2;
+
+                }
+                while(1);
+            }
+            c=c+0.65;
+        }
+        cout<<endl<<endl;
+        }
+
+        return 0;
+    }
 ```
 
 #### Newton Raphson Method Input
 
 ```
-add input here
+3
+4
+1 0 -5 0 4
+3
+1 -6 11 -6
+2
+1 5 6
 ```
 
 #### Newton Raphson Method Output
 
 ```
-add output here
+Test case : 1
+equation is: 1X^4-5X^2+4=0
+search interval is [-2.51228,-1.86228]
+the root 1 is: -2
+iteration is:5
+
+search interval is [-1.21228,-0.562278]
+the root 2 is: -1
+iteration is:4
+
+search interval is [0.737722,1.38772]
+the root 3 is: 1
+iteration is:4
+
+search interval is [1.38772,2.03772]
+the root 4 is: 2
+iteration is:3
+
+
+
+Test case : 2
+equation is: 1X^3-6X^2+11X^1-6=0
+search interval is [0.808343,1.45834]
+the root 1 is: 3
+iteration is:8
+
+search interval is [1.45834,2.10834]
+the root 2 is: 2
+iteration is:3
+
+search interval is [2.75834,3.40834]
+the root 3 is: 3
+iteration is:5
+
+
+
+Test case : 3
+equation is: 1X^2+5X^1+6=0
+search interval is [-3.60555,-2.95555]
+the root 1 is: -3
+iteration is:3
+
+search interval is [-2.30555,-1.65555]
+the root 2 is: -2
+iteration is:5
 ```
 
 ---
