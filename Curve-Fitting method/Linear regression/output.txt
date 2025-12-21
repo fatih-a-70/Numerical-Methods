@@ -1,0 +1,20 @@
+Testcase: 1
+The value of y at x = 5 is: 10
+The equation is y = 0 + 2 * X
+
+Testcase: 2
+The value of y at x = 5 is: 11
+The equation is y = 1 + 2 * X
+
+Testcase: 3
+The value of y at x = 5 is: 20
+The equation is y = -5 + 5 * X
+
+Testcase: 4
+The value of y at x = 5 is: 17.6667
+The equation is y = -2.33333 + 4 * X
+
+Testcase: 5
+The value of y at x = 5 is: 11
+The equation is y = 1 + 2 * X
+

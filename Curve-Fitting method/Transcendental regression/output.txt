@@ -1,0 +1,8 @@
+Testcase: 1
+the value of y at z= 5 is :17.1486
+The equation is y = 2.59283 Z^0.878123 log(z)
+
+Testcase: 2
+the value of y at z= 10 is :80.9595
+The equation is y = 1.17147 Z^1.47732 log(z)
+
