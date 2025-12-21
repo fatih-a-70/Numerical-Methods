@@ -129,24 +129,312 @@
 
 #### Gauss Elimination Method Theory
 
-*Add theory here*
+
+The Gauss Elimination Method is a numerical technique used to solve a system of linear equations by transforming the system into an equivalent upper triangular form. Instead of solving the system directly, the coefficient matrix is simplified using elementary row operations. This makes the solution process easier and more systematic.
+
+After converting the system into an upper triangular matrix, the unknown variables are calculated using backward substitution.
+
+---
+
+## Formula
+
+Matrix form of a system of linear equations:
+
+A X = B
+
+After applying forward elimination:
+
+U X = Y
+
+---
+
+## Notation
+
+- **A** : Coefficient matrix  
+- **U** : Upper triangular matrix  
+- **X** : Solution vector  
+- **B** : Constant vector  
+- **Y** : Modified constant vector  
+
+---
+
+## Process
+
+### Step 1: Forward Elimination
+
+The elements below each pivot element are eliminated using elementary row operations to obtain an upper triangular matrix.
+
+For each pivot element:
+
+Rowⱼ = Rowⱼ − (aⱼᵢ / aᵢᵢ) × Rowᵢ  
+where j > i
+
+---
+
+### Step 2: Backward Substitution
+
+After obtaining the upper triangular matrix, the unknown variables are computed starting from the last equation.
+
+xᵢ = (1 / uᵢᵢ) [ yᵢ − Σ (uᵢⱼ xⱼ) ]  
+where j = i + 1 to n
+
+---
+
+## Steps to Apply
+
+1. Form the augmented matrix [A | B].
+2. Use row operations to make all elements below the pivot zero.
+3. Continue until an upper triangular matrix is obtained.
+4. Apply backward substitution to find the unknown variables.
+5. Obtain the solution vector X.
+
+---
+
+
+## Conditions of Applicability
+
+- The system must have an equal number of equations and unknowns.
+- Pivot elements must be non-zero.
+- Pivoting may be required to avoid division by zero.
+
+---
+
+## Advantages
+
+- Simple and easy to understand.
+- Systematic approach to solving linear equations.
+- Suitable for manual and computer-based calculations.
+
+---
+
+## Limitations
+
+- Computationally expensive for large systems.
+- Numerical errors may occur without pivoting.
+- Not efficient for solving multiple systems with the same coefficient matrix.
+
+---
 
 #### Gauss Elimination Method Code
 
 ```cpp
-// add your code here
+#include<bits/stdc++.h>
+using namespace std;
+void print(vector<vector<double>>&a)
+{
+    int n=a.size();
+    for(int i=0; i<n; i++)
+    {
+        for(int j=0; j<=n; j++)
+        {
+            cout<<a[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+int main()
+{
+//cout<<"ok"<<endl;
+
+//cout<<"Enter the number of equation :";
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+   int t;
+   cin>>t;
+   for(int test=1;test<=t;test++){
+
+   cout<<"Test case : "<<test<<endl;
+    int n;
+    cin>>n;
+    vector<vector<double>>a(n,vector<double>(n+1));
+    vector<double>x(n);
+   // cout<<"enter the augmented matrix :"<<endl;
+    for(int i=0; i<n; i++)
+    {
+        for(int j=0; j<=n; j++)
+        {
+            cin>>a[i][j];
+        }
+    }
+// gaus elimination this part
+
+    for(int i=0; i<n; i++)
+    {
+        if(!a[i][i])
+        {
+            for(int j=i+1; j<n; j++)
+            {
+                if(a[j][i])
+                {
+                    swap(a[i],a[j]);
+                    break;
+                }
+            }
+        }
+    }
+    int step=1;
+    for(int i=0; i<n-1; i++)
+    {
+        for(int j=i+1; j<n; j++)
+        {
+            double r=a[j][i]/a[i][i];
+            for(int k=0; k<=n; k++)
+            {
+                a[j][k]-= r*a[i][k];
+            }
+            cout<<"step "<<step<<endl;
+            print(a);
+            step++;
+        }
+    }
+    bool f1=false,f2=false;
+    for(int i=0; i<n; i++)
+    {
+        if(a[i][i]==0 && a[i][n]==0)
+        {
+            f1=true;
+            break;
+        }
+        else if(a[i][i]==0)
+        {
+            f2=true;
+            break;
+        }
+    }
+    if(f1) cout<<"INFINITE Solution "<<endl;
+    else if(f2)cout<<"NO solution "<<endl;
+    else
+    {
+        cout<<"Unique solution"<<endl;
+        for(int i=n-1; i>=0; i--)
+        {
+            x[i]=a[i][n];
+            for(int j=i+1; j<n; j++)
+            {
+                x[i]-= x[j] * a[i][j];
+            }
+            x[i]/=a[i][i];
+        }
+
+        cout<<endl;
+
+        cout<<"answer is [x1,x2,x3,....] : ";
+        for(int i=0; i<n; i++) cout<<fixed<<setprecision(3)<<x[i]<<" ";
+        cout<<endl;
+
+    }
+  cout<<endl<<endl;
+   }
+    return 0;
+}
+
 ```
 
 #### Gauss Elimination Method Input
 
 ```
-add input here
+3
+5
+2 1 -1 3 2 9
+1 3 2 -1 1 8
+3 2 4 1 -2 20
+2 1 3 2 1 17
+1 -1 2 3 4 15
+
+2
+1 1 2
+2 2 4
+
+2
+1 1 2
+2 2 5
+
 ```
 
 #### Gauss Elimination Method Output
 
 ```
-add output here
+Test case : 1
+step 1
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+3 2 4 1 -2 20 
+2 1 3 2 1 17 
+1 -1 2 3 4 15 
+step 2
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0.5 5.5 -3.5 -5 6.5 
+2 1 3 2 1 17 
+1 -1 2 3 4 15 
+step 3
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0.5 5.5 -3.5 -5 6.5 
+0 0 4 -1 -1 8 
+1 -1 2 3 4 15 
+step 4
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0.5 5.5 -3.5 -5 6.5 
+0 0 4 -1 -1 8 
+0 -1.5 2.5 1.5 3 10.5 
+step 5
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0 5 -3 -5 5.8 
+0 0 4 -1 -1 8 
+0 -1.5 2.5 1.5 3 10.5 
+step 6
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0 5 -3 -5 5.8 
+0 0 4 -1 -1 8 
+0 -1.5 2.5 1.5 3 10.5 
+step 7
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0 5 -3 -5 5.8 
+0 0 4 -1 -1 8 
+0 0 4 0 3 12.6 
+step 8
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0 5 -3 -5 5.8 
+0 0 0 1.4 3 3.36 
+0 0 4 0 3 12.6 
+step 9
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0 5 -3 -5 5.8 
+0 0 0 1.4 3 3.36 
+0 0 0 2.4 7 7.96 
+step 10
+2 1 -1 3 2 9 
+0 2.5 2.5 -2.5 0 3.5 
+0 0 5 -3 -5 5.8 
+0 0 0 1.4 3 3.36 
+0 0 0 0 1.85714 2.2 
+Unique solution
+
+answer is [x1,x2,x3,....] : 5.154 -1.000 2.262 -0.138 1.185 
+
+
+Test case : 2
+step 1
+1.000 1.000 2.000 
+0.000 0.000 0.000 
+INFINITE Solution 
+
+
+Test case : 3
+step 1
+1.000 1.000 2.000 
+0.000 0.000 1.000 
+NO solution 
+
+
+
 ```
 
 ---
@@ -156,24 +444,275 @@ add output here
 
 #### Gauss Jordan Elimination Method Theory
 
-*Add theory here*
+# Gauss–Jordan Elimination Method
+
+## Theory
+
+The Gauss–Jordan Elimination Method is an extension of the Gauss Elimination Method used to solve a system of linear equations. In this method, the augmented matrix is transformed directly into **reduced row echelon form (RREF)**. Unlike Gauss Elimination, this method eliminates elements **both below and above** each pivot element.
+
+Once the matrix reaches reduced row echelon form, the solution of the system can be obtained directly without using backward substitution.
+
+---
+
+## Formula
+
+Matrix form of a system of linear equations:
+
+A X = B
+
+After Gauss–Jordan elimination:
+
+I X = C
+
+where **I** is the identity matrix.
+
+---
+
+## Notation
+
+- **A** : Coefficient matrix  
+- **I** : Identity matrix  
+- **X** : Solution vector  
+- **B** : Constant vector  
+- **C** : Final constant vector  
+
+---
+
+## Process
+
+### Step 1: Forward Elimination
+
+Elementary row operations are applied to make all elements **below the pivot element zero**.
+
+---
+
+### Step 2: Backward Elimination
+
+Row operations are continued to make all elements **above the pivot element zero**.
+
+---
+
+### Step 3: Normalization
+
+Each pivot row is divided by its pivot element so that all pivot elements become **1**.
+
+After these steps, the coefficient matrix becomes the identity matrix.
+
+---
+
+## Steps to Apply
+
+1. Form the augmented matrix [A | B].
+2. Convert the matrix into row echelon form.
+3. Make all elements above and below each pivot zero.
+4. Normalize each row so that pivot elements become 1.
+5. Read the solution directly from the augmented matrix.
+
+---
+
+
+
+## Conditions of Applicability
+
+- The system must have the same number of equations and unknowns.
+- Pivot elements must be non-zero.
+- Pivoting may be required for numerical stability.
+
+---
+
+## Advantages
+
+- Directly provides the solution without back substitution.
+- Easy to interpret once reduced row echelon form is obtained.
+- Useful for finding inverse matrices.
+
+---
+
+## Limitations
+
+- More computational steps than Gauss Elimination.
+- Less efficient for large systems.
+- Numerical errors may occur without pivoting.
+
+---
 
 #### Gauss Jordan Elimination Method Code
 
 ```cpp
-// add your code here
+#include<bits/stdc++.h>
+using namespace std;
+void print(vector<vector<double>>&a)
+{
+    int n=a.size();
+    for(int i=0; i<n; i++)
+    {
+        for(int j=0; j<=n; j++)
+        {
+            cout<<a[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+int main()
+{
+
+    //cout<<"Enter the number of equation :";
+        freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+   int t;
+   cin>>t;
+   for(int test=1;test<=t;test++){
+
+   cout<<"Test case : "<<test<<endl;
+    int n;
+    cin>>n;
+    vector<vector<double>>a(n,vector<double>(n+1));
+    vector<double>x(n);
+   // cout<<"enter the augmented matrix :"<<endl;
+    for(int i=0; i<n; i++)
+    {
+        for(int j=0; j<=n; j++)
+        {
+            cin>>a[i][j];
+        }
+    }
+
+    int step=1;
+    double EPS = 1e-12;
+    for(int i=0; i<n; i++)
+    {
+        int pivot = i;
+        for(int j=i+1; j<n; j++)
+        {
+            if(fabs(a[j][i]) > fabs(a[pivot][i]))
+                pivot = j;
+        }
+        if(fabs(a[pivot][i]) < EPS) continue;
+        if(pivot != i) swap(a[i],a[pivot]);
+
+        double temp=a[i][i];
+        for(int j=0; j<=n; j++)
+        {
+            a[i][j]/=temp;
+        }
+        for(int j=i+1; j<n; j++)
+        {
+
+
+            double r=a[j][i]/a[i][i];
+            for(int k=0; k<=n; k++)
+            {
+                a[j][k]-= r* a[i][k];
+
+            }
+         //   cout<<"step"<<step<<endl;
+          //  print(a);
+            step++;
+        }
+        for(int j=i-1; j>=0; j--)
+        {
+            double r=a[j][i]/a[i][i];
+            for(int k=0; k<=n; k++)
+            {
+                a[j][k]-=r*a[i][k];
+            }
+           // cout<<"step"<<step<<endl;
+          // print(a);
+            step++;
+        }
+    }
+    cout<<endl;
+
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j <= n; ++j)
+        {
+            if (fabs(a[i][j]) < EPS) a[i][j] = 0.0;
+        }
+    }
+
+    bool f1=false,f2=false;
+    for(int i=0; i<n; i++)
+    {
+        if(a[i][i]==0 && a[i][n]==0)
+        {
+            f1=true;
+            break;
+        }
+        else if(a[i][i]==0)
+        {
+            f2=true;
+            break;
+        }
+    }
+    if(f1) cout<<"INFINITE Solution "<<endl;
+    else if(f2)cout<<"NO solution "<<endl;
+    else
+    {
+        cout<<"Unique solution"<<endl;
+        cout<<"answer is [x,y,z] : ";
+        for(int i=0; i<n; i++) cout<<a[i][n]<<" , ";
+        cout<<endl;
+    }
+    cout<<endl<<endl;
+   }
+    return 0;
+}
+
 ```
 
 #### Gauss Jordan Elimination Method Input
 
 ```
-add input here
+4
+5
+2 1 -1 3 2 9
+1 3 2 -1 1 8
+3 2 4 1 -2 20
+2 1 3 2 1 17
+1 -1 2 3 4 15
+
+3
+2 3 -1 5
+4 1 2 6
+-2 5 3 12
+
+2
+1 1 2
+2 2 4
+
+2
+1 1 2
+2 2 5
+
 ```
 
 #### Gauss Jordan Elimination Method Output
 
 ```
-add output here
+Test case : 1
+
+Unique solution
+answer is [x,y,z] : 5.15385 , -1 , 2.26154 , -0.138462 , 1.18462 , 
+
+
+Test case : 2
+
+Unique solution
+answer is [x,y,z] : 0.416667 , 1.80952 , 1.2619 , 
+
+
+Test case : 3
+
+INFINITE Solution 
+
+
+Test case : 4
+
+NO solution 
+
+
+
 ```
 
 ---
@@ -517,24 +1056,268 @@ NO solution
 
 #### Matrix Inversion Theory
 
-*Add theory here*
+# Inverse Matrix Method
+
+## Theory
+
+The Inverse Matrix Method is a numerical technique used to solve a system of linear equations using the inverse of the coefficient matrix. Instead of reducing the system step by step, the method directly computes the inverse of the coefficient matrix and multiplies it with the constant vector.
+
+If the inverse of the coefficient matrix exists, the solution of the system can be obtained easily.
+
+---
+
+## Formula
+
+Matrix form of a system of linear equations:
+
+A X = B
+
+If the inverse of A exists:
+
+X = A⁻¹ B
+
+---
+
+## Notation
+
+- **A** : Coefficient matrix  
+- **A⁻¹** : Inverse of the coefficient matrix  
+- **X** : Solution vector  
+- **B** : Constant vector  
+
+---
+
+## Process
+
+### Step 1: Check Invertibility
+
+The coefficient matrix must be **square** and its determinant must be **non-zero**.
+
+det(A) ≠ 0
+
+---
+
+### Step 2: Find the Inverse of the Matrix
+
+The inverse of matrix A can be found using:
+- Gauss–Jordan elimination, or
+- Adjoint and determinant method
+
+---
+
+### Step 3: Compute the Solution
+
+Multiply the inverse matrix with the constant vector:
+
+X = A⁻¹ B
+
+---
+
+## Steps to Apply
+
+1. Write the system in matrix form AX = B.
+2. Check whether det(A) ≠ 0.
+3. Find the inverse of matrix A.
+4. Multiply A⁻¹ with B.
+5. Obtain the solution vector X.
+
+---
+
+## Conditions of Applicability
+
+- The coefficient matrix must be square.
+- The determinant of the matrix must be non-zero.
+- The inverse matrix must exist.
+
+---
+
+## Advantages
+
+- Simple and direct method.
+- Useful for solving small systems.
+- Efficient when A⁻¹ is already known.
+
+---
+
+## Limitations
+
+- Not suitable for large systems.
+- Finding inverse is computationally expensive.
+- Numerical errors may occur.
+- Method fails if the matrix is singular.
+
+---
 
 #### Matrix Inversion Code
 
 ```cpp
-// add your code here
+#include <bits/stdc++.h>
+using namespace std;
+
+using ld = double;
+
+void printMat(vector<vector<ld>> &mat,int n){
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++) cout<<setw(12)<<mat[i][j];
+        cout<<'\n';
+    }
+    cout<<'\n';
+}
+
+void getCofactor(vector<vector<ld>> &mat,vector<vector<ld>> &cof,int p,int q,int n){
+    int r=0,c=0;
+    for(int i=0;i<n;i++){
+        if(i==p) continue;
+        c=0;
+        for(int j=0;j<n;j++){
+            if(j==q) continue;
+            cof[r][c]=mat[i][j];
+            c++;
+        }
+        r++;
+    }
+}
+
+ld determinant(vector<vector<ld>> &mat,int n){
+    if(n==1) return mat[0][0];
+    ld det=0;
+    int sign=1;
+    vector<vector<ld>> cof(n-1,vector<ld>(n-1));
+    for(int i=0;i<n;i++){
+        getCofactor(mat,cof,0,i,n);
+        det+=sign*mat[0][i]*determinant(cof,n-1);
+        sign=-sign;
+    }
+    return det;
+}
+
+void adjoint(vector<vector<ld>> &mat,vector<vector<ld>> &adj,int n){
+    if(n==1){
+        adj[0][0]=1;
+        return;
+    }
+    vector<vector<ld>> cof(n-1,vector<ld>(n-1));
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            getCofactor(mat,cof,i,j,n);
+            int sign=((i+j)%2==0)?1:-1;
+            adj[j][i]=sign*determinant(cof,n-1);
+        }
+    }
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+     freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+   int t;
+   cin>>t;
+   for(int test=1;test<=t;test++){
+
+   cout<<"Test case : "<<test<<endl;
+    int n;
+    cin>>n;
+
+    vector<vector<ld>> mat(n,vector<ld>(n));
+    vector<vector<ld>> adj(n,vector<ld>(n));
+    vector<vector<ld>> inv(n,vector<ld>(n));
+    vector<ld> B(n),X(n);
+
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++) cin>>mat[i][j];
+        cin>>B[i];
+    }
+
+    ld det=determinant(mat,n);
+    if(det==0){
+        cout<<"Inverse does not exist (Determinant = 0)\n";
+        cout<<"Can't solve using Inverse method\n";
+        cout<<"\n\n";
+        continue;
+    }
+
+    adjoint(mat,adj,n);
+
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            inv[i][j]=adj[i][j]/det;
+
+    for(int i=0;i<n;i++){
+        X[i]=0;
+        for(int k=0;k<n;k++)
+            X[i]+=inv[i][k]*B[k];
+
+    }
+    cout<<"inverse matrix: \n";
+    printMat(inv,n);
+    cout<<"solutions is : ";
+    for(int i=0;i<n;i++) cout<<X[i]<<" ";
+    cout<<"\n\n";
+}
+return 0;
+}
+
 ```
 
 #### Matrix Inversion Input
 
 ```
-add input here
+4
+5
+2 1 -1 3 2 9
+1 3 2 -1 1 8
+3 2 4 1 -2 20
+2 1 3 2 1 17
+1 -1 2 3 4 15
+
+3
+2 3 -1 5
+4 1 2 6
+-2 5 3 12
+
+2
+1 1 2
+2 2 4
+
+2
+1 1 2
+2 2 5
+
 ```
 
 #### Matrix Inversion Output
 
 ```
-add output here
+Test case : 1
+inverse matrix: 
+    0.384615    0.384615     1.92308    -3.76923     1.61538
+          -0           0          -1           2          -1
+   -0.246154  -0.0461538   -0.230769    0.692308   -0.153846
+  -0.0461538   -0.446154    -1.23077     2.69231    -1.15385
+   0.0615385    0.261538    0.307692   -0.923077    0.538462
+
+solutions is : 5.15385 -1 2.26154 -0.138462 1.18462 
+
+Test case : 2
+inverse matrix: 
+   0.0833333    0.166667  -0.0833333
+    0.190476   -0.047619   0.0952381
+   -0.261905    0.190476    0.119048
+
+solutions is : 0.416667 1.80952 1.2619 
+
+Test case : 3
+Inverse does not exist (Determinant = 0)
+Can't solve using Inverse method
+
+
+Test case : 4
+Inverse does not exist (Determinant = 0)
+Can't solve using Inverse method
+
+
+
 ```
 
 ---
@@ -3292,26 +4075,217 @@ Integral of f(x) from 0 to 5 is: 1.37267
 
 --- 
 
-#### Least Square Regression Method for Linear Equations Theory
 
-*Add theory here*
+#### Least Squares Regression Method (Linear Regression) Theory
+
+The Least Squares Regression Method is used to find the best-fitting straight line for a set of data points. This method is especially useful when the number of equations is greater than the number of unknowns, and an exact solution does not exist.
+
+The idea of the least squares method is to minimize the sum of the squares of the errors (residuals) between the observed values and the values predicted by the linear model.
+
+---
+
+## Model
+
+For linear regression, the relationship between variables is assumed to be linear:
+
+y = a + bx
+
+where  
+- **a** is the intercept  
+- **b** is the slope  
+
+---
+
+## Formula
+
+The normal equations used to determine the coefficients **a** and **b** are:
+
+Σy = na + bΣx  
+Σxy = aΣx + bΣx²  
+
+Solving these equations gives the values of **a** and **b**.
+
+---
+
+## Notation
+
+- **x** : Independent variable  
+- **y** : Dependent variable  
+- **a** : Intercept  
+- **b** : Slope  
+- **n** : Number of data points  
+
+---
+
+## Process
+
+### Step 1: Assume a Linear Model
+
+Assume the straight-line equation:
+
+y = a + bx
+
+---
+
+### Step 2: Form the Normal Equations
+
+Using the least squares principle, form two equations based on the given data.
+
+---
+
+### Step 3: Solve the Normal Equations
+
+Solve the two equations simultaneously to obtain the values of **a** and **b**.
+
+---
+
+### Step 4: Obtain the Best-Fit Line
+
+Substitute the values of **a** and **b** into the linear equation.
+
+---
+
+## Steps to Apply
+
+1. Collect the given data points.
+2. Assume the linear model y = a + bx.
+3. Compute Σx, Σy, Σx², and Σxy.
+4. Form the normal equations.
+5. Solve for a and b.
+6. Write the equation of the best-fit line.
+
+---
+
+## Conditions of Applicability
+
+- Data should show an approximately linear relationship.
+- Number of observations must be greater than the number of unknowns.
+- Errors are assumed to be random.
+
+---
+
+## Advantages
+
+- Simple and easy to apply.
+- Works well with noisy data.
+- Provides the best possible linear approximation.
+
+---
+
+## Limitations
+
+- Applicable only for linear relationships.
+- Sensitive to outliers.
+- Does not guarantee exact fit for all data points.
+
+---
 
 #### Least Square Regression Method for Linear Equations Code
 
 ```cpp
-// add your code here
+// Linear regression
+// y = a + bx
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+     freopen("input.txt","r",stdin);
+     freopen("output.txt","w",stdout);
+    int test;
+    cin >> test;
+
+    for (int t = 1; t <= test; t++)
+    {
+        cout << "Testcase: " << t << endl;
+
+        int n;
+        //cout << "Enter the no. of data: ";
+        cin >> n;
+
+        vector<double> ax(n), ay(n);
+
+        //cout << "Enter the value of x: ";
+        for (int i = 0; i < n; i++)
+            cin >> ax[i];
+
+        //cout << "Enter the value of y: ";
+        for (int i = 0; i < n; i++)
+            cin >> ay[i];
+
+        double sx = 0, sy = 0, sxy = 0, sxx = 0;
+        for (int i = 0; i < n; i++)
+        {
+            sx += ax[i];
+            sy += ay[i];
+            sxy += ax[i] * ay[i];
+            sxx += ax[i] * ax[i];
+        }
+
+        double b = (n * sxy - sx * sy) / (n * sxx - (sx * sx));
+        double a = (sy - b * sx) / n;
+
+        cout << "The value of y at x = 5 is: " << (a + b * 5) << endl;
+        cout << "The equation is y = " << a << " + " << b << " * X" << endl
+             << endl;
+    }
+
+    return 0;
+}
+
+
 ```
 
 #### Least Square Regression Method for Linear Equations Input
 
 ```
-add input here
+5
+
+4
+1 2 3 4
+2 4 6 8
+
+5
+0 1 2 3 4
+1 3 5 7 9
+
+4
+1 2 3 4
+1 4 9 16
+
+3
+1 2 3
+2 5 10
+
+5
+2 4 6 8 10
+5 9 13 17 21
+
 ```
 
 #### Least Square Regression Method for Linear Equations Output
 
 ```
-add output here
+Testcase: 1
+The value of y at x = 5 is: 10
+The equation is y = 0 + 2 * X
+
+Testcase: 2
+The value of y at x = 5 is: 11
+The equation is y = 1 + 2 * X
+
+Testcase: 3
+The value of y at x = 5 is: 20
+The equation is y = -5 + 5 * X
+
+Testcase: 4
+The value of y at x = 5 is: 17.6667
+The equation is y = -2.33333 + 4 * X
+
+Testcase: 5
+The value of y at x = 5 is: 11
+The equation is y = 1 + 2 * X
 ```
 
 ---
@@ -3322,24 +4296,204 @@ add output here
 
 #### Least Square Regression Method for Transcendental Equations Theory
 
-*Add theory here*
 
+The Least Squares Regression Method for Transcendental Equations is used to fit a curve to a given set of data when the relationship between variables is non-linear and involves transcendental functions such as exponential, logarithmic, or power functions.
+
+Since transcendental equations are non-linear, they are first transformed into a linear form using suitable mathematical transformations. After linearization, the least squares method is applied to determine the unknown constants.
+
+---
+
+## Common Transcendental Models
+
+### 1. Exponential Model
+
+y = a e^(bx)
+
+Taking natural logarithm:
+
+ln y = ln a + bx
+
+---
+
+### 2. Logarithmic Model
+
+y = a + b ln x
+
+---
+
+### 3. Power Model
+
+y = a x^b
+
+Taking natural logarithm:
+
+ln y = ln a + b ln x
+
+---
+
+## Formula
+
+After transformation, the general linear form becomes:
+
+Y = A + BX
+
+The normal equations are:
+
+ΣY = nA + BΣX  
+ΣXY = AΣX + BΣX²  
+
+After solving for **A** and **B**, the original constants **a** and **b** are obtained by inverse transformation.
+
+---
+
+## Notation
+
+- **x** : Independent variable  
+- **y** : Dependent variable  
+- **X, Y** : Transformed variables  
+- **a, b** : Constants of the original model  
+- **A, B** : Constants of the transformed linear model  
+- **n** : Number of observations  
+
+---
+
+## Process
+
+### Step 1: Choose a Suitable Model
+
+Select the transcendental model (exponential, logarithmic, or power) that best fits the data.
+
+---
+
+### Step 2: Transform the Equation
+
+Convert the non-linear equation into a linear form using logarithmic or exponential transformations.
+
+---
+
+### Step 3: Apply Least Squares Method
+
+Use the normal equations to find the transformed constants.
+
+---
+
+### Step 4: Inverse Transformation
+
+Convert the transformed constants back to obtain the original parameters.
+
+---
+
+## Steps to Apply
+
+1. Observe the nature of the given data.
+2. Select an appropriate transcendental model.
+3. Transform the equation into linear form.
+4. Compute required summations.
+5. Solve the normal equations.
+6. Apply inverse transformation to find the final model.
+
+---
+
+## Conditions of Applicability
+
+- Data must follow a non-linear trend.
+- Variables must allow logarithmic or exponential transformation.
+- Observations should be positive when logarithms are used.
+
+---
+
+## Advantages
+
+- Can model complex non-linear relationships.
+- Extends least squares method to transcendental equations.
+- Provides better curve fitting than linear models.
+
+---
+
+## Limitations
+
+- Transformation may distort error structure.
+- Sensitive to outliers.
+- Requires careful model selection.
+
+---
 #### Least Square Regression Method for Transcendental Equations Code
 
 ```cpp
-// add your code here
+//transcendental regression
+//y=p*z^q*ln(z)
+#include<bits/stdc++.h>
+using namespace std;
+int main()
+{
+    freopen("input.txt","r",stdin);
+    freopen("output.txt","w",stdout);
+    int test;
+    cin >> test;
+
+    for (int t = 1; t <= test; t++)
+    {
+        cout << "Testcase: " << t << endl;
+
+        int n;
+      //  cout<<"Enter the no. of data :";
+        cin>>n;
+        vector<double>ax(n),ay(n);
+        //cout<<"Enter the value of z :";
+        for(int i=0; i<n; i++)
+        {
+            cin>>ax[i];
+        }
+        //cout<<"Enter the value of y :";
+        for(int i=0; i<n; i++) cin>>ay[i];
+        double sx=0,sy=0,sxy=0,sxx=0;
+        for(int i=0; i<n; i++)
+        {
+            double t1=log(ax[i]);
+            sx+=t1;
+            double t2= log(ay[i]/t1);
+            sy+=t2;
+            sxy+=t1*t2;
+            sxx+=t1*t1;
+        }
+        double q=(n*sxy-sx*sy)/(n*sxx-(sx*sx));
+        double p=(sy-q*sx)/n;
+        p=exp(p);
+        double z;
+        cin>>z;
+        cout<<"the value of y at z= "<<z<<" is :"<<p*pow(z,q)*log(z)<<endl;
+        cout<<"The equation is y = "<<p<<" Z^"<<q<<" log(z)"<<endl<<endl;;
+    }
+        return 0;
+    }
+
 ```
 
 #### Least Square Regression Method for Transcendental Equations Input
 
 ```
-add input here
+2
+4
+2 4 6 8
+3.4657 11.0903 22.1181 35.3901
+5
+5
+3 5 7 9 11
+6.5917 20.1179 39.9151 66.0550 98.2925
+10
+
 ```
 
 #### Least Square Regression Method for Transcendental Equations Output
 
 ```
-add output here
+Testcase: 1
+the value of y at z= 5 is :17.1486
+The equation is y = 2.59283 Z^0.878123 log(z)
+
+Testcase: 2
+the value of y at z= 10 is :80.9595
+The equation is y = 1.17147 Z^1.47732 log(z)
 ```
 
 ---
@@ -3350,22 +4504,231 @@ add output here
 
 #### Least Square Regression Method for Polynomial Equations Theory
 
-*Add theory here*
+The Least Squares Regression Method for Polynomial Equations is used to find the best-fitting polynomial curve for a given set of data points. This method is applied when the relationship between variables is non-linear and cannot be accurately represented by a straight line.
+
+The objective of polynomial regression is to minimize the sum of the squares of the errors between the observed values and the values predicted by the polynomial model.
+
+---
+
+## Model
+
+A general polynomial of degree *m* is expressed as:
+
+y = a₀ + a₁x + a₂x² + a₃x³ + ... + aₘxᵐ
+
+where  
+- **a₀, a₁, ..., aₘ** are constants  
+- **m** is the degree of the polynomial  
+
+---
+
+## Formula
+
+Using the least squares principle, a system of **(m + 1)** normal equations is formed:
+
+Σy = na₀ + a₁Σx + a₂Σx² + ... + aₘΣxᵐ  
+Σxy = a₀Σx + a₁Σx² + a₂Σx³ + ... + aₘΣxᵐ⁺¹  
+Σx²y = a₀Σx² + a₁Σx³ + a₂Σx⁴ + ... + aₘΣxᵐ⁺²  
+⋮  
+
+Solving these equations gives the values of the coefficients.
+
+---
+
+## Notation
+
+- **x** : Independent variable  
+- **y** : Dependent variable  
+- **a₀, a₁, ..., aₘ** : Polynomial coefficients  
+- **m** : Degree of the polynomial  
+- **n** : Number of observations  
+
+---
+
+## Process
+
+### Step 1: Select the Degree of the Polynomial
+
+Choose the degree *m* that best represents the data trend.
+
+---
+
+### Step 2: Assume the Polynomial Model
+
+Write the polynomial equation of degree *m*.
+
+---
+
+### Step 3: Form Normal Equations
+
+Using the least squares principle, form **(m + 1)** simultaneous equations.
+
+---
+
+### Step 4: Solve the System
+
+Solve the system of normal equations using suitable numerical methods.
+
+---
+
+### Step 5: Obtain the Best-Fit Curve
+
+Substitute the computed coefficients into the polynomial equation.
+
+---
+
+## Steps to Apply
+
+1. Collect the given data points.
+2. Choose the degree of the polynomial.
+3. Compute required summations.
+4. Form the normal equations.
+5. Solve for the coefficients.
+6. Write the polynomial equation.
+
+---
+
+## Conditions of Applicability
+
+- Data should follow a non-linear pattern.
+- Number of observations must be greater than the number of coefficients.
+- Higher degree increases accuracy but may cause overfitting.
+
+---
+
+## Advantages
+
+- Flexible model for complex data trends.
+- Can approximate many types of curves.
+- Provides better fit than linear regression for non-linear data.
+
+---
+
+## Limitations
+
+- Computationally expensive for high-degree polynomials.
+- Sensitive to outliers.
+- Overfitting may occur with large degree.
+
+---
 
 #### Least Square Regression Method for Polynomial Equations Code
 
 ```cpp
-// add your code here
+#include <bits/stdc++.h>
+using namespace std;
+
+void gaus(vector<vector<double>>& a, vector<double>& res) {
+    int n=a.size();
+    for (int i = 0; i < n; i++) {
+        int piv = i;
+        for (int j=i+1; j<n;j++) {
+            if (fabs(a[j][i])>fabs(a[piv][i])) {
+                piv=j;
+            }
+        }
+        swap(a[i],a[piv]);
+        for (int j=i+1;j<n;j++) {
+            double r =a[j][i]/a[i][i];
+            for (int k=i;k<=n;k++) {
+                a[j][k]-=r*a[i][k];
+            }
+        }
+    }
+
+
+    res.assign(n, 0);
+    for (int i=n-1; i>=0;i--) {
+        res[i] = a[i][n];
+        for (int j=i+1;j<n;j++) {
+            res[i]-=a[i][j]*res[j];
+        }
+        res[i]/=a[i][i];
+    }
+}
+
+int main() {
+    freopen("input.txt","r",stdin);
+    freopen("output.txt","w",stdout);
+    int test;
+    cin>>test;
+    for(int t=1;t<=test;t++){
+     cout<<"Test case :"<<t<<endl;
+    
+    int d, n;
+   // cout<<"enter the degree : ";
+    cin>>d;
+   // cout<<"enter the no. of data :";
+    cin>>n;
+ //  cout<<"enter the data of x : ";
+    vector<double> vx(n), vy(n);
+    for (int i = 0; i < n; i++) cin >> vx[i];
+    //cout<<"enter the data of y : ";
+    for (int i = 0; i < n; i++) cin >> vy[i];
+
+    vector<vector<double>> aug(d + 1, vector<double>(d+2, 0));
+    for (int i=0;i<=d;i++) {
+        for (int j=0; j<=d;j++) {
+            for (int k=0;k<n;k++) {
+                aug[i][j]+=pow(vx[k],i+j);
+            }
+        }
+        for (int k=0;k<n;k++) {
+            aug[i][d+1]+=vy[k]*pow(vx[k],i);
+        }
+    }
+
+    vector<double> res;
+    gaus(aug, res);
+    cout<<"results : ";
+    for (auto x:res) cout <<x<<" ";
+    cout<<endl<<endl;
+}
+    return 0;
+}
+
 ```
 
 #### Least Square Regression Method for Polynomial Equations Input
 
 ```
-add input here
+4
+1
+4
+1 2 3 4
+3 5 7 9
+
+2
+5
+0 1 2 3 4
+1 4 9 16 25
+
+3
+10
+0 1 2 3 4 5 6 7 8 9
+1 10 49 142 313 586 985 1534 2257 3178
+
+4
+20
+-5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+-183 -82 -19 2 1 2 4 10 26 62 142 292 550 966 1602 2534 3850 5652 8054 11282
+
 ```
 
 #### Least Square Regression Method for Polynomial Equations Output
 
 ```
-add output here
+Test case :1
+results : 1 2 
+
+Test case :2
+results : 1 2 1 
+
+Test case :3
+results : 1 2 3 4 
+
+Test case :4
+results : 42.5627 31.5934 -10.1575 -0.382539 0.357921 
+
+
 ```
