@@ -1,0 +1,22 @@
+Test case : 1
+
+Unique solution
+answer is [x,y,z] : 5.15385 , -1 , 2.26154 , -0.138462 , 1.18462 , 
+
+
+Test case : 2
+
+Unique solution
+answer is [x,y,z] : 0.416667 , 1.80952 , 1.2619 , 
+
+
+Test case : 3
+
+INFINITE Solution 
+
+
+Test case : 4
+
+NO solution 
+
+
