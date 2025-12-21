@@ -2,6 +2,10 @@
 
 ## Table of Contents
 
+* [Numerical Methods – Overview](#numerical-methods-overview)
+* [Project Structure](#project-structure)
+
+* [Team Contributions Overview](#team-contributions-overview)
 * [Solution of Linear Equations](#solution-of-linear-equations)
 
   * [Gauss Elimination Method](#gauss-elimination-method)
@@ -121,6 +125,23 @@
 
 ---
 
+## Numerical Methods Overview
+
+This repository contains a complete collection of implementations for various Numerical Methods used in computational mathematics. The project covers a wide range of topics including **linear and nonlinear equations, interpolation, numerical differentiation, numerical integration, curve fitting, and ordinary differential equations (ODEs).**
+
+Each method is **implemented in C++** and accompanied by **sample input and output files**, making it easy to test, understand, and validate results. The repository is **structured in a clear and organized way,** with separate folders for each category of methods, allowing for quick access and systematic learning.
+
+This project serves as **a practical reference and learning tool.** Its uniqueness lies in the **direct correspondence between theory and implementation:** every method is implemented step-by-step following the theoretical formulation, allowing users to see how abstract mathematical concepts are applied in practice. The code demonstrates intermediate steps, making it easy to trace calculations and understand numerical behavior.
+
+These implementations can be applied to solve practical problems in engineering, physics, finance, data analysis, and computer simulations. For example, curve fitting methods can model experimental data, numerical integration can estimate areas under curves in physics or economics, and differential equation solvers can simulate dynamic systems in engineering or biology.
+
+The structured folder organization and detailed examples make this repository **ideal for academic learning, self-study, and project-based exploration of numerical computation techniques.**
+
+
+[Table of Contents](#table-of-contents)
+
+---
+
 
 ## Project Structure 
 
@@ -229,7 +250,28 @@ Numerical-Methods/
 
 ---
 
+## Team Contributions Overview
 
+The following table summarizes the contribution of each team member across different numerical methods implemented in this repository:
+
+| Category | Methods | Contributed by |
+|----------|---------|----------------|
+| Linear Systems | Gauss Elimination, Gauss–Jordan, Matrix Inversion | **Md Torikul Islam** |
+|                | LU Decomposition | **Jannatul Eusra** |
+| Nonlinear Roots (Bracketing) | Bisection, False Position | **Jannatul Eusra** |
+| Nonlinear Roots (Open) | Secant, Newton–Raphson | **Jannatul Eusra** |
+| Interpolation | Newton Forward, Newton Backward, Divided Difference | **Fatihatun Nazat** |
+| Numerical Differentiation | Forward/Backward (from interpolation) | **Fatihatun Nazat** |
+| Numerical Integration | Simpson’s 1/3, Simpson’s 3/8 | **Fatihatun Nazat** |
+| ODE (Initial Value Problem) | Runge–Kutta (RK4) | **Jannatul Eusra** |
+| Curve Fitting | Least Squares (Linear, Polynomial, Transcendental) | **Md Torikul Islam** |
+
+
+
+[Table of Contents](#table-of-contents)
+
+
+---
 ## Solution of Linear Equations
 
 ---
@@ -4188,7 +4230,7 @@ Integral of f(x) from 0 to 5 is: 1.37267
 --- 
 
 
-#### Least Squares Regression Method (Linear Regression) Theory
+#### Least Square Regression Method for Linear Equations Theory
 
 The Least Squares Regression Method is used to find the best-fitting straight line for a set of data points. This method is especially useful when the number of equations is greater than the number of unknowns, and an exact solution does not exist.
 
