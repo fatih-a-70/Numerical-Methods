@@ -118,7 +118,117 @@
     - [Input](#least-square-regression-method-for-polynomial-equations-input)
     - [Output](#least-square-regression-method-for-polynomial-equations-output)
 
+
 ---
+
+
+## Project Structure 
+
+
+```
+
+Numerical-Methods/
+
+│
+├── Curve Fitting Method/
+│   ├── Linear Regression/
+│   │   ├── LinearRegression.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   ├── Polynomial Regression/
+│   │   ├── PolynomialRegression.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   └── Transcendental Regression/
+│       ├── TranscendentalRegression.cpp
+│       ├── input.txt
+│       └── output.txt
+│
+├── Differentiation Methods/
+│   ├── Numerical Differentiation by Forward Interpolation Method/
+│   │   ├── ForwardDifferentiation.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   └── Numerical Differentiation by Backward Interpolation Method/
+│       ├── BackwardDifferentiation.cpp
+│       ├── input.txt
+│       └── output.txt
+│
+├── Integration Methods/
+│   ├── Simpson's 1_3 Rule/
+│   │   ├── Simpsons_1_3.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   └── Simpson's 3_8 Rule/
+│       ├── Simpsons_3_8.cpp
+│       ├── input.txt
+│       └── output.txt
+│
+├── Interpolation Methods/
+│   ├── Forward Interpolation Method/
+│   │   ├── ForwardInterpolation.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   ├── Backward Interpolation Method/
+│   │   ├── BackwardInterpolation.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   └── Divided Difference Method/
+│       ├── DividedDifference.cpp
+│       ├── input.txt
+│       └── output.txt
+│
+├── Linear Methods/
+│   ├── Gauss Elimination Method/
+│   │   ├── GaussElimination.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   ├── Gauss Jordan Method/
+│   │   ├── GaussJordan.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   ├── Inverse Method/
+│   │   ├── MatrixInverse.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   └── LU Decomposition Method/
+│       ├── LUDecomposition.cpp
+│       ├── input.txt
+│       └── output.txt
+│
+├── Nonlinear Methods/
+│   ├── Bisection Method/
+│   │   ├── BisectionMethod.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   ├── False Position Method/
+│   │   ├── FalsePositionMethod.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   ├── Newton Raphson Method/
+│   │   ├── NewtonRaphsonMethod.cpp
+│   │   ├── input.txt
+│   │   └── output.txt
+│   └── Secant Method/
+│       ├── SecantMethod.cpp
+│       ├── input.txt
+│       └── output.txt
+│
+└── Ordinary Differential Equation/
+    └── Runge–Kutta Method/
+        ├── RungeKutta.cpp
+        ├── input.txt
+        └── output.txt
+├── README.md
+
+
+```
+
+
+[Table of Contents](#table-of-contents)
+
+---
+
 
 ## Solution of Linear Equations
 
@@ -436,7 +546,7 @@ NO solution
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Gauss Jordan Elimination Method
@@ -714,7 +824,7 @@ NO solution
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### LU Decomposition Method
@@ -1048,7 +1158,7 @@ NO solution
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Matrix Inversion
@@ -1320,6 +1430,8 @@ Can't solve using Inverse method
 
 ```
 
+[Table of Contents](#table-of-contents)
+
 ---
 
 ## Solution of Non-Linear Equations
@@ -1523,7 +1635,7 @@ the root 2 is: -2.00002
 search interval [-2.10555,-1.60555]
 iteration is:13
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 
@@ -1715,7 +1827,7 @@ search interval [-2.10555,-1.60555]
 iteration is:6
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Secant Method
@@ -1962,7 +2074,7 @@ search interval is: [2.05,2.5]
 root is =2.34292
 iteration is = 5
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Newton Raphson Method
@@ -2205,7 +2317,7 @@ search interval is [-2.30555,-1.65555]
 the root 2 is: -2
 iteration is:5
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ## Solution of Interpolation
@@ -2482,7 +2594,7 @@ error is:0.021
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Newton's Backward Interpolation Method
@@ -2727,7 +2839,7 @@ answer is : 24.000
 error is : 0.000
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Newton's Divided Difference Method
@@ -2990,7 +3102,7 @@ error is :0.315%
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ## Solution of Numerical Differentiation
@@ -3229,7 +3341,7 @@ Error f''(x) (%) = 2.314815
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Numerical Differentiation by Backward Interpolation Method
@@ -3475,7 +3587,7 @@ Error f''(x) (%) = 1.523438
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ## Solution of Ordinary Differential Equations (ODE)
@@ -3867,7 +3979,7 @@ Enter the degree: Enter equation coefficients:
 Enter upper limit: Enter lower limit: Enter the interval: Enter the value of p: Polynomial: 1X^2-1=0
 Integral of f(x) from -1 to 3 is: 5.33333
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Simpson's Three-Eighths Rule
@@ -4064,7 +4176,7 @@ Integral of f(x) from 0 to 5 is: 1.37267
 
 
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ## Solution of Curve Fitting Model
@@ -4287,7 +4399,7 @@ Testcase: 5
 The value of y at x = 5 is: 11
 The equation is y = 1 + 2 * X
 ```
-
+[Table of Contents](#table-of-contents)
 ---
 
 ### Least Square Regression Method for Transcendental Equations
@@ -4495,6 +4607,8 @@ Testcase: 2
 the value of y at z= 10 is :80.9595
 The equation is y = 1.17147 Z^1.47732 log(z)
 ```
+
+[Table of Contents](#table-of-contents)
 
 ---
 
@@ -4732,3 +4846,8 @@ results : 42.5627 31.5934 -10.1575 -0.382539 0.357921
 
 
 ```
+
+[Table of Contents](#table-of-contents)
+
+
+---
